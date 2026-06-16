@@ -9,25 +9,48 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
+    /*
+    ╔══════════════════════════════════════════════════╗
+    ║  THEME CONFIGURATION — Edit colors here          ║
+    ╚══════════════════════════════════════════════════╝
+    Light mode: --bg is the page background, --ink is text.
+    Dark mode:  overrides below [data-theme="dark"].
+    --slate is the primary accent (purple by default).
+    Change --slate and its variants to retheme the entire site.
+    */
     :root {
+      /* --- BASE --- */
       --bg: #f0ece4;
       --bg-deep: #e6e1d7;
       --ink: #1a1a1a;
       --ink-light: #3d3d3d;
       --muted: #8a8378;
-      --slate: #6B3FA0;
-      --slate-bright: #8255b8;
-      --slate-deep: #5a3090;
-      --slate-pale: #a88bc7;
+
+      /* --- ACCENT (change these to retheme) --- */
+      --slate: #6B3FA0;          /* primary purple */
+      --slate-bright: #8255b8;   /* lighter purple */
+      --slate-deep: #5a3090;     /* darker purple */
+      --slate-pale: #a88bc7;     /* muted purple */
+
+      /* --- HIGHLIGHT (warm orange) --- */
+      --orange: #e0803a;
+      --orange-bright: #f09050;
+      --orange-dim: #c06828;
+      --orange-ghost: rgba(224,128,58,0.08);
+
+      /* --- DERIVED (auto from above) --- */
       --rule: rgba(107,63,160,0.15);
       --glow: rgba(107,63,160,0.06);
       --panel-bg: rgba(107,63,160,0.92);
       --panel-blur: 20px;
+
+      /* --- FONTS (swap families here) --- */
       --serif: 'Playfair Display', Georgia, serif;
       --sans: 'Instrument Sans', system-ui, sans-serif;
       --mono: 'JetBrains Mono', monospace;
     }
 
+    /* --- DARK MODE OVERRIDES --- */
     [data-theme="dark"] {
       --bg: #0e0c14;
       --bg-deep: #161322;
@@ -37,6 +60,10 @@
       --rule: rgba(130,85,184,0.2);
       --glow: rgba(130,85,184,0.08);
       --panel-bg: rgba(30,22,50,0.95);
+      --orange: #f09050;
+      --orange-bright: #ffa468;
+      --orange-dim: #d07838;
+      --orange-ghost: rgba(240,144,80,0.1);
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -52,8 +79,6 @@
 
     ::selection { background: var(--slate); color: #fff; }
 
-    /* cursor: normal on all elements */
-
     /* ===== LOADING ===== */
     #loading {
       width: 100vw; height: 100vh;
@@ -64,37 +89,17 @@
       justify-content: center; align-items: center;
       gap: 2rem;
     }
-    .load-logo {
-      width: 60px; height: 60px;
-      animation: spinSlow 3s linear infinite;
-    }
+    .load-logo { width: 70px; height: 70px; animation: spinSlow 3s linear infinite; }
     .load-logo svg { width: 100%; height: 100%; }
-    .load-bar-wrap {
-      width: 120px; height: 2px;
-      background: var(--rule);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-    .load-bar {
-      width: 0%; height: 100%;
-      background: var(--slate);
-      border-radius: 2px;
-      animation: loadFill 1.5s ease forwards;
-    }
-    @keyframes loadFill {
-      to { width: 100%; }
-    }
-    @keyframes spinSlow {
-      to { transform: rotate(360deg); }
-    }
+    .load-bar-wrap { width: 120px; height: 2px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+    .load-bar { width: 0%; height: 100%; background: var(--slate); border-radius: 2px; animation: loadFill 1.5s ease forwards; }
+    @keyframes loadFill { to { width: 100%; } }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
 
     /* ===== PARTICLES ===== */
-    #particles-js {
-      position: fixed;
-      width: 100vw; height: 100vh;
-    }
+    #particles-js { position: fixed; width: 100vw; height: 100vh; }
 
-    /* ===== CENTER HERO ===== */
+    /* ===== HERO ===== */
     #middle {
       width: 100vw; height: 100vh;
       display: flex; flex-direction: column;
@@ -104,592 +109,275 @@
       z-index: 1;
     }
 
-    .logo-wrap {
-      width: 140px; height: 140px;
-      margin-bottom: 2rem;
-      animation: floatY 6s ease-in-out infinite;
-    }
-    .logo-wrap svg {
-      width: 100%; height: 100%;
-      animation: spinSlow 40s linear infinite;
-      filter: drop-shadow(0 0 20px rgba(107,63,160,0.2));
-    }
-    [data-theme="dark"] .logo-wrap svg {
-      filter: drop-shadow(0 0 30px rgba(130,85,184,0.35));
-    }
-    @keyframes floatY {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
+    .logo-wrap { width: 170px; height: 170px; margin-bottom: 2.5rem; animation: floatY 6s ease-in-out infinite; }
+    .logo-wrap svg { width: 100%; height: 100%; filter: drop-shadow(0 0 20px rgba(224,128,58,0.15)); }
+    [data-theme="dark"] .logo-wrap svg { filter: drop-shadow(0 0 30px rgba(240,144,80,0.25)); }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
     #middle h1 {
-      font-family: var(--serif);
-      font-size: 56px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.6rem;
-      opacity: 0; transform: translateY(30px);
-      animation: rise 0.8s ease 1.8s forwards;
+      font-family: var(--serif); font-size: 68px; font-weight: 700;
+      color: var(--ink); letter-spacing: -0.02em; margin-bottom: 0.6rem;
+      opacity: 0; transform: translateY(30px); animation: rise 0.8s ease 1.8s forwards;
     }
 
     .subtitle-line {
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 0.15rem;
-      overflow: hidden;
-      white-space: nowrap;
-      border-right: 2px solid var(--slate);
-      width: 0;
-      display: inline-block;
+      font-family: var(--sans); font-size: 15px; font-weight: 500;
+      color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 0.2rem; overflow: hidden; white-space: nowrap;
+      border-right: 2px solid var(--orange); width: 0; display: inline-block;
     }
-    .subtitle-line.typed {
-      border-right-color: transparent;
-    }
-    .sub-wrap {
-      opacity: 0;
-      animation: fadeIn 0.01s ease 2.2s forwards;
-    }
+    .subtitle-line.typed { border-right-color: transparent; }
+    .sub-wrap { opacity: 0; animation: fadeIn 0.01s ease 2.2s forwards; }
 
+    /* ===== NAV LINKS (always centered, like mobile) ===== */
     #menu {
       width: 100%; text-align: center;
-      margin: 3vh 0; display: none;
+      margin: 4vh 0;
+      display: inline-block;
+      opacity: 0; animation: rise 0.6s ease 3.2s forwards;
     }
     #menu a {
       margin: 0 4%;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--slate-deep);
-      text-decoration: none;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: color 0.3s;
-      cursor: pointer;
+      font-family: var(--mono); font-size: 14px;
+      color: var(--slate-deep); text-decoration: none;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      transition: color 0.3s; cursor: pointer;
     }
-    #menu a:hover { color: var(--ink); }
+    #menu a:hover { color: var(--orange); }
 
+    /* ===== SOCIAL ===== */
     .social-row {
-      display: flex;
-      justify-content: center;
-      gap: 1.2rem;
-      margin-top: 2.5rem;
-      opacity: 0;
-      animation: rise 0.6s ease 3.6s forwards;
+      display: flex; justify-content: center; gap: 1.4rem;
+      margin-top: 2.5rem; opacity: 0; animation: rise 0.6s ease 3.6s forwards;
     }
     .social-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px; height: 44px;
-      color: var(--slate-pale);
-      border: 1.5px solid var(--rule);
-      border-radius: 50%;
-      transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      width: 50px; height: 50px; color: var(--slate-pale);
+      border: 1.5px solid var(--rule); border-radius: 50%;
+      transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94); cursor: pointer;
     }
-    .social-icon svg { width: 18px; height: 18px; }
+    .social-icon svg { width: 20px; height: 20px; }
     .social-icon:hover {
-      color: #fff;
-      background: var(--slate);
-      border-color: var(--slate);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(107,63,160,0.3);
-    }
-
-    /* ===== EDGE NAV ===== */
-    .edge-btn {
-      text-align: center;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: transparent;
-      color: var(--muted);
-      position: fixed;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 4;
-      transition: 0.4s ease;
-      cursor: pointer;
-      text-decoration: none;
-      opacity: 0;
-      animation: fadeIn 0.5s ease 2.8s forwards;
-    }
-    .edge-btn .pulse {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--slate);
-      margin-bottom: 6px;
-      animation: pulse 2.5s ease-in-out infinite;
-    }
-    .edge-btn:hover .pulse {
-      animation: none;
-      transform: scale(1.8);
-      box-shadow: 0 0 12px var(--slate);
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 0.3; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.5); }
-    }
-    #about_btn {
-      left: calc(50% - 320px); top: calc(50% - 30px); transform: translateY(-50%);
-    }
-    #work_btn {
-      left: calc(50% - 320px); top: calc(50% + 30px); transform: translateY(-50%);
-    }
-    #portfolio_btn {
-      right: calc(50% - 320px); top: 50%; transform: translateY(-50%);
-    }
-    .edge-btn:hover {
-      color: var(--slate);
+      color: #fff; background: var(--orange); border-color: var(--orange);
+      transform: translateY(-3px); box-shadow: 0 8px 25px rgba(224,128,58,0.3);
     }
 
     /* ===== SLIDING PANELS ===== */
     .container {
-      width: 100vw; height: 100vh;
-      padding: 6vh 8vw;
+      width: 100vw; height: 100vh; padding: 6vh 8vw;
       background: var(--panel-bg);
       backdrop-filter: blur(var(--panel-blur));
       -webkit-backdrop-filter: blur(var(--panel-blur));
-      color: #f0ece4;
-      z-index: 9;
-      position: fixed;
-      top: 0; left: 0;
-      overflow-y: auto;
-      display: none;
+      color: #f0ece4; z-index: 9; position: fixed;
+      top: 0; left: 0; overflow-y: auto; display: none;
     }
     .panel-close {
-      position: sticky;
-      top: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(240,236,228,0.5);
-      cursor: pointer;
-      transition: color 0.3s;
-      margin-bottom: 2rem;
-      background: none;
-      border: none;
-      padding: 0.5rem 0;
+      position: sticky; top: 0; display: inline-flex;
+      align-items: center; gap: 0.5rem;
+      font-family: var(--mono); font-size: 12px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(240,236,228,0.5); cursor: pointer;
+      transition: color 0.3s; background: none; border: none;
+      padding: 0.5rem 0; margin-bottom: 2rem;
     }
-    .panel-close:hover { color: #f0ece4; }
-    .panel-close svg {
-      width: 16px; height: 16px;
-    }
+    .panel-close:hover { color: var(--orange); }
+    .panel-close svg { width: 16px; height: 16px; }
 
-    .container section {
-      margin: 5vh 0;
-      max-width: 700px;
-    }
+    .container section { margin: 5vh 0; max-width: 700px; }
     .container h1 {
-      font-family: var(--serif);
-      font-size: 64px;
-      font-weight: 700;
-      color: #f0ece4;
-      margin-bottom: 0.5rem;
-      line-height: 1;
+      font-family: var(--serif); font-size: 72px; font-weight: 700;
+      color: #f0ece4; margin-bottom: 0.5rem; line-height: 1;
     }
-    .container .section-sub {
-      font-family: var(--mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--slate-pale);
-      margin-bottom: 2.5rem;
-      display: flex; align-items: center; gap: 1rem;
+    .section-sub {
+      font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.2em; color: var(--orange);
+      margin-bottom: 2.5rem; display: flex; align-items: center; gap: 1rem;
     }
-    .container .section-sub::after {
+    .section-sub::after { content: ''; flex: 1; height: 1px; background: rgba(240,236,228,0.15); }
+    .container p { font-size: 16px; line-height: 1.85; opacity: 0.85; font-weight: 400; }
+
+    /* ===== ABOUT — ROLE TIMELINE ===== */
+    /*
+      HOW TO ADD/EDIT ROLES:
+      1. Copy a .role-group block
+      2. Edit .role-year, .role-title
+      3. For subroles, add .subrole items inside .subrole-list
+      4. Dates are plain text in .role-year / .sub-year — just edit the text
+    */
+    .role-timeline { padding-left: 0; margin-top: 1rem; }
+
+    .role-group { margin-bottom: 2.5rem; position: relative; }
+
+    .role-header {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    .role-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--slate-pale); flex-shrink: 0;
+      margin-top: 4px; border: 2px solid rgba(240,236,228,0.2);
+    }
+    .role-group.current .role-dot {
+      background: var(--orange); box-shadow: 0 0 12px rgba(224,128,58,0.4);
+      border-color: var(--orange);
+    }
+    .role-info { flex: 1; }
+    .role-year {
+      font-family: var(--mono); font-size: 12px;
+      color: var(--orange); letter-spacing: 0.05em;
+    }
+    .role-title {
+      font-family: var(--serif); font-size: 22px; font-weight: 600;
+      color: #f0ece4; margin: 0.15rem 0 0.3rem;
+    }
+    .role-desc { font-size: 14px; opacity: 0.6; line-height: 1.6; }
+
+    /* Subroles */
+    .subrole-list {
+      margin-left: 5px; padding-left: 20px;
+      border-left: 1px solid rgba(240,236,228,0.12);
+      margin-top: 0.75rem;
+    }
+    .subrole {
+      position: relative; margin-bottom: 1.25rem; padding-left: 16px;
+    }
+    .subrole::before {
       content: '';
-      flex: 1; height: 1px;
-      background: rgba(240,236,228,0.15);
+      position: absolute; left: -4.5px; top: 6px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(168,139,199,0.4);
+      border: 1.5px solid rgba(240,236,228,0.15);
     }
-    .container p {
-      font-size: 15px;
-      line-height: 1.85;
-      opacity: 0.85;
-      font-weight: 400;
+    .sub-year {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--orange-dim); letter-spacing: 0.04em;
     }
+    .sub-title {
+      font-family: var(--sans); font-size: 15px; font-weight: 600;
+      color: rgba(240,236,228,0.85); margin: 0.1rem 0;
+    }
+    .sub-desc { font-size: 13px; opacity: 0.5; line-height: 1.5; }
 
     /* ===== SKILLS ===== */
-    #skills-list {
-      display: flex; flex-wrap: wrap; gap: 0.6rem;
-      margin-top: 1.5rem;
-    }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.5rem; }
     .skill-pill {
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 8px 16px;
-      border-radius: 50px;
-      background: rgba(240,236,228,0.05);
-      border: 1.5px solid rgba(240,236,228,0.2);
-      color: rgba(240,236,228,0.8);
-      transition: all 0.3s;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-    }
-    .skill-pill::before {
-      content: '';
-      position: absolute;
-      inset: -2px;
-      border-radius: 50px;
-      background: conic-gradient(from var(--angle, 0deg), var(--slate), var(--slate-bright), var(--slate-pale), var(--slate));
-      opacity: 0;
-      z-index: -1;
-      transition: opacity 0.3s;
+      font-family: var(--mono); font-size: 12px; padding: 9px 18px;
+      border-radius: 50px; background: rgba(240,236,228,0.05);
+      border: 1.5px solid rgba(240,236,228,0.2); color: rgba(240,236,228,0.8);
+      transition: all 0.3s; cursor: default;
     }
     .skill-pill:hover {
-      background: rgba(107,63,160,0.2);
-      border-color: var(--slate-pale);
-      color: #f0ece4;
-    }
-    .skill-pill:hover::before {
-      opacity: 0.4;
-      animation: rotateBorder 2s linear infinite;
-    }
-    @keyframes rotateBorder {
-      to { --angle: 360deg; }
-    }
-    @property --angle {
-      syntax: '<angle>';
-      initial-value: 0deg;
-      inherits: false;
+      background: var(--orange-ghost); border-color: var(--orange); color: var(--orange-bright);
     }
 
-    /* ===== TIMELINE ===== */
-    .timeline {
-      position: relative;
-      padding-left: 2.5rem;
-      margin-top: 1.5rem;
-    }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 5px; top: 6px; bottom: 6px;
-      width: 1px;
-      background: linear-gradient(to bottom, rgba(240,236,228,0.3), rgba(240,236,228,0.05));
-    }
-    .tl-item {
-      position: relative;
-      margin-bottom: 2rem;
-      padding-left: 0.5rem;
-    }
-    .tl-item::before {
-      content: '';
-      position: absolute;
-      left: -2.5rem; top: 8px;
-      width: 9px; height: 9px;
-      border-radius: 50%;
-      background: transparent;
-      border: 2px solid rgba(240,236,228,0.3);
-      transition: all 0.3s;
-    }
-    .tl-item.current::before {
-      background: var(--slate-pale);
-      border-color: var(--slate-pale);
-      box-shadow: 0 0 12px rgba(168,139,199,0.4);
-    }
-    .tl-year {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--slate-pale);
-      letter-spacing: 0.06em;
-    }
-    .tl-role {
-      font-family: var(--serif);
-      font-size: 18px;
-      font-weight: 600;
-      margin: 0.2rem 0;
-      color: #f0ece4;
-    }
-    .tl-desc {
-      font-size: 13px;
-      opacity: 0.6;
-      line-height: 1.6;
-    }
-
-    /* ===== WORK ITEMS ===== */
-    .work-item {
-      padding: 2rem 0;
+    /* ===== PROJECTS ===== */
+    /*
+      HOW TO ADD A PROJECT:
+      1. Copy a .project-card block
+      2. Change the href to your subpage URL (e.g. /project_name)
+      3. Edit title, description, and tech tags
+    */
+    .project-card {
+      display: block; padding: 2rem 0;
       border-bottom: 1px solid rgba(240,236,228,0.1);
+      text-decoration: none; color: inherit;
       transition: transform 0.3s;
     }
-    .work-item:first-child {
-      border-top: 1px solid rgba(240,236,228,0.1);
+    .project-card:first-child { border-top: 1px solid rgba(240,236,228,0.1); }
+    .project-card:hover { transform: translateX(6px); }
+    .project-card h3 {
+      font-family: var(--serif); font-size: 24px; font-weight: 600;
+      color: #f0ece4; margin-bottom: 0.4rem;
+      display: flex; align-items: center; gap: 0.5rem;
     }
-    .work-item:hover {
-      transform: translateX(6px);
+    .project-card h3 .arrow {
+      font-size: 18px; color: var(--slate-pale); transition: transform 0.3s, color 0.3s;
     }
-    .work-item h3 {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-      color: #f0ece4;
-    }
-    .work-item p {
-      font-size: 14px;
-      opacity: 0.6;
-      margin-bottom: 0.75rem;
-    }
-    .tech-tags {
-      display: flex; flex-wrap: wrap; gap: 0.4rem;
-    }
+    .project-card:hover h3 .arrow { transform: translateX(4px); color: var(--orange); }
+    .project-card p { font-size: 15px; opacity: 0.6; margin-bottom: 0.75rem; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .tech-tag {
-      font-family: var(--mono);
-      font-size: 10px;
-      padding: 4px 10px;
-      border: 1px solid rgba(240,236,228,0.25);
-      border-radius: 50px;
+      font-family: var(--mono); font-size: 11px; padding: 4px 12px;
+      border: 1px solid rgba(240,236,228,0.25); border-radius: 50px;
       color: rgba(240,236,228,0.7);
     }
-    .work-buttons { margin-top: 1rem; }
-    .btn_one {
-      font-size: 12px;
-      font-family: var(--mono);
-      color: #f0ece4;
-      background: transparent;
-      border: 1.5px solid rgba(240,236,228,0.35);
-      padding: 10px 28px;
-      border-radius: 80px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: all 0.3s;
-      cursor: pointer;
-    }
-    .btn_one:hover {
-      color: var(--slate-deep);
-      background: #f0ece4;
-      border-color: #f0ece4;
-      box-shadow: 0 4px 20px rgba(240,236,228,0.2);
-    }
 
-    /* ===== PORTFOLIO — ASTROPHOTOGRAPHY ===== */
-    #portfolio_container {
-      background: #050510;
-      backdrop-filter: none;
+    /* --- Subprojects (same visual as subroles in About) --- */
+    /*
+      HOW TO ADD A SUBPROJECT:
+      1. Add a .subproject-list after the parent .project-card's closing </a>
+      2. Each .subproject is a link to its own subpage
+    */
+    .subproject-list {
+      margin-left: 16px; padding-left: 20px;
+      border-left: 1px solid rgba(240,236,228,0.12);
+      margin-top: 0; margin-bottom: 1rem;
     }
-    #portfolio_container .panel-close {
-      color: rgba(200,200,255,0.4);
+    .subproject {
+      display: block; text-decoration: none; color: inherit;
+      position: relative; margin-bottom: 1rem; padding: 0.6rem 0 0.6rem 16px;
+      transition: transform 0.3s;
     }
-    #portfolio_container .panel-close:hover {
-      color: rgba(200,200,255,0.8);
-    }
-
-    .astro-hero {
-      text-align: center;
-      padding: 6vh 0 4vh;
-      position: relative;
-    }
-    .astro-hero h1 {
-      font-family: var(--serif);
-      font-size: 56px;
-      font-weight: 400;
-      font-style: italic;
-      color: rgba(200,200,255,0.9);
-      letter-spacing: 0.02em;
-      margin-bottom: 0.5rem;
-    }
-    .astro-hero p {
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: rgba(168,139,199,0.5);
-    }
-
-    .astro-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      margin-top: 3vh;
-    }
-    .astro-cell {
-      aspect-ratio: 1;
-      position: relative;
-      overflow: hidden;
-      background: #0a0a1a;
-      border: 1px solid rgba(107,63,160,0.1);
-      cursor: pointer;
-      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.4s;
-    }
-    .astro-cell:hover {
-      transform: scale(1.02);
-      border-color: rgba(107,63,160,0.4);
-      z-index: 2;
-    }
-    .astro-cell.wide {
-      grid-column: span 2;
-      aspect-ratio: 2/1;
-    }
-    .astro-cell.tall {
-      grid-row: span 2;
-    }
-
-    /* Starfield placeholder inside each cell */
-    .astro-placeholder {
-      width: 100%; height: 100%;
-      position: relative;
-      display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(ellipse at center, rgba(107,63,160,0.08) 0%, #050510 70%);
-    }
-    .astro-placeholder::before {
+    .subproject:hover { transform: translateX(4px); }
+    .subproject::before {
       content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.6), transparent),
-        radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.4), transparent),
-        radial-gradient(1px 1px at 60% 20%, rgba(255,255,255,0.5), transparent),
-        radial-gradient(1px 1px at 80% 50%, rgba(255,255,255,0.3), transparent),
-        radial-gradient(2px 2px at 10% 60%, rgba(200,200,255,0.7), transparent),
-        radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.4), transparent),
-        radial-gradient(1.5px 1.5px at 50% 40%, rgba(200,200,255,0.6), transparent),
-        radial-gradient(1px 1px at 30% 90%, rgba(255,255,255,0.3), transparent),
-        radial-gradient(1px 1px at 90% 10%, rgba(255,255,255,0.5), transparent),
-        radial-gradient(2px 2px at 85% 85%, rgba(168,139,199,0.6), transparent);
-      animation: twinkle 4s ease-in-out infinite alternate;
+      position: absolute; left: -4.5px; top: 14px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(168,139,199,0.4);
+      border: 1.5px solid rgba(240,236,228,0.15);
     }
-    @keyframes twinkle {
-      0% { opacity: 0.6; }
-      100% { opacity: 1; }
+    .subproject .sub-title {
+      font-family: var(--sans); font-size: 15px; font-weight: 600;
+      color: rgba(240,236,228,0.85); margin: 0;
+      display: flex; align-items: center; gap: 0.4rem;
     }
-
-    .astro-label {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      padding: 2rem 1rem 1rem;
-      background: linear-gradient(to top, rgba(5,5,16,0.95), transparent);
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.3s, transform 0.3s;
+    .subproject .sub-title .arrow {
+      font-size: 12px; color: var(--slate-pale); transition: transform 0.3s;
     }
-    .astro-cell:hover .astro-label {
-      opacity: 1;
-      transform: translateY(0);
+    .subproject:hover .sub-title .arrow { transform: translateX(3px); color: var(--orange); }
+    .subproject .sub-desc {
+      font-size: 13px; opacity: 0.5; line-height: 1.5; margin-top: 0.15rem;
     }
-    .astro-label h3 {
-      font-family: var(--serif);
-      font-size: 16px;
-      font-weight: 400;
-      font-style: italic;
-      color: rgba(200,200,255,0.9);
-      margin-bottom: 0.2rem;
-    }
-    .astro-label span {
-      font-family: var(--mono);
-      font-size: 9px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: rgba(168,139,199,0.5);
-    }
-
-    /* Constellation line overlay inside cells */
-    .constellation {
-      position: absolute;
-      inset: 0;
-      opacity: 0.15;
-      transition: opacity 0.4s;
-    }
-    .astro-cell:hover .constellation {
-      opacity: 0.35;
-    }
-
-    .astro-footer {
-      text-align: center;
-      padding: 4vh 0 2vh;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: rgba(168,139,199,0.3);
-    }
+    .subproject .tech-tags { margin-top: 0.4rem; }
 
     @media (max-width: 800px) {
-      .astro-grid { grid-template-columns: 1fr 1fr; }
-      .astro-cell.wide { grid-column: span 2; }
-      .astro-cell.tall { grid-row: span 1; }
-      .astro-hero h1 { font-size: 36px; }
-    }
-
-    /* ===== FOOTER ===== */
-    #footer {
-      color: var(--muted);
-      position: fixed; z-index: 1;
-      bottom: 0; left: 0; right: 0;
-      text-align: center;
-      padding: 1.5vh;
-      font-size: 11px;
-      font-family: var(--mono);
-      letter-spacing: 0.04em;
-      opacity: 0;
-      animation: fadeIn 0.5s ease 3s forwards;
+      #middle h1 { font-size: 42px; }
+      .logo-wrap { width: 120px; height: 120px; }
+      .container { padding: 4vh 6vw; }
+      .container h1 { font-size: 48px; }
     }
 
     /* ===== THEME TOGGLE ===== */
     .theme-toggle {
-      position: fixed;
-      top: 1.5rem; right: 1.5rem;
-      z-index: 200;
-      width: 42px; height: 42px;
-      border: 1.5px solid var(--rule);
-      background: transparent;
-      border-radius: 50%;
-      cursor: pointer;
+      position: fixed; top: 1.5rem; right: 1.5rem; z-index: 200;
+      width: 42px; height: 42px; border: 1.5px solid var(--rule);
+      background: transparent; border-radius: 50%; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      transition: all 0.3s;
-      opacity: 0;
-      animation: fadeIn 0.5s ease 2.8s forwards;
+      transition: all 0.3s; opacity: 0; animation: fadeIn 0.5s ease 2.8s forwards;
     }
-    .theme-toggle:hover {
-      border-color: var(--slate-pale);
-      background: var(--glow);
-      transform: rotate(30deg);
-    }
-    .theme-toggle svg {
-      width: 16px; height: 16px;
-      color: var(--muted);
-      transition: color 0.3s;
-    }
-    .theme-toggle:hover svg { color: var(--slate); }
+    .theme-toggle:hover { border-color: var(--orange); background: var(--orange-ghost); transform: rotate(30deg); }
+    .theme-toggle svg { width: 16px; height: 16px; color: var(--muted); transition: color 0.3s; }
+    .theme-toggle:hover svg { color: var(--orange); }
     .toggle-sun { display: none; }
     .toggle-moon { display: block; }
     [data-theme="dark"] .toggle-sun { display: block; }
     [data-theme="dark"] .toggle-moon { display: none; }
+
+    /* ===== FOOTER ===== */
+    #footer {
+      color: var(--muted); position: fixed; z-index: 1;
+      bottom: 0; left: 0; right: 0; text-align: center;
+      padding: 1.5vh; font-size: 11px; font-family: var(--mono);
+      letter-spacing: 0.04em; opacity: 0; animation: fadeIn 0.5s ease 3s forwards;
+    }
 
     /* ===== SCROLLBAR ===== */
     ::-webkit-scrollbar { width: 3px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--slate-pale); border-radius: 3px; }
 
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 800px) {
-      .edge-btn.onlywide { display: none !important; }
-      #menu { display: inline-block !important; }
-      #middle h1 { font-size: 36px; }
-      .logo-wrap { width: 100px; height: 100px; }
-      .container { padding: 4vh 6vw; }
-      .container h1 { font-size: 42px; }
-      .form-row { grid-template-columns: 1fr; }
-      .subtitle-line { font-size: 11px; }
-    }
-
-    @keyframes rise {
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
+    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { to { opacity: 1; } }
   </style>
 </head>
 <body>
@@ -697,12 +385,12 @@
   <!-- LOADING -->
   <div id="loading">
     <div class="load-logo">
-      <svg viewBox="-10 -10 220 220" fill="none">
-        <g transform="rotate(-18 100 100)">
-          <path d="M145 55 C165 65, 175 90, 170 115 C165 140, 145 162, 118 172 C90 182, 55 168, 35 145 C18 122, 20 92, 35 72 C48 55, 65 55, 78 62 C88 68, 88 78, 82 85" stroke="#6B3FA0" stroke-width="13" stroke-linecap="round" fill="none"/>
-          <ellipse cx="105" cy="110" rx="42" ry="24" stroke="#6B3FA0" stroke-width="6" fill="none"/>
-          <circle cx="112" cy="112" r="12" fill="#6B3FA0"/>
-        </g>
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="40" stroke="#e0803a" stroke-width="0.8" fill="none" opacity="0.2"/>
+        <circle cx="100" cy="100" r="65" stroke="#e0803a" stroke-width="0.6" fill="none" opacity="0.15"/>
+        <circle cx="100" cy="100" r="7" fill="#e0803a"/>
+        <circle cx="100" cy="60" r="4" fill="#e0803a" opacity="0.7"/>
+        <circle cx="165" cy="100" r="5" fill="#e0803a" opacity="0.5"/>
       </svg>
     </div>
     <div class="load-bar-wrap"><div class="load-bar"></div></div>
@@ -717,33 +405,74 @@
   <!-- PARTICLES -->
   <div id="particles-js"></div>
 
-  <!-- EDGE NAV -->
-  <a id="about_btn" class="edge-btn onlywide" onclick="showPanel('about')">
-    <span class="pulse"></span>about
-  </a>
-  <a id="work_btn" class="edge-btn onlywide" onclick="showPanel('work')">
-    <span class="pulse"></span>work
-  </a>
-  <a id="portfolio_btn" class="edge-btn onlywide" onclick="showPanel('portfolio')">
-    <span class="pulse"></span>portfolio
-  </a>
-
-  <!-- CENTER HERO -->
+  <!-- ==================== HERO ==================== -->
   <div id="middle">
 
-    <!-- SVG GALAXY LOGO -->
     <div class="logo-wrap">
-      <svg viewBox="-10 -10 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g transform="rotate(-18 100 100)">
-          <path d="M145 55 C165 65, 175 90, 170 115 C165 140, 145 162, 118 172 C90 182, 55 168, 35 145 C18 122, 20 92, 35 72 C48 55, 65 55, 78 62 C88 68, 88 78, 82 85" stroke="#6B3FA0" stroke-width="13" stroke-linecap="round" fill="none"/>
-          <path d="M140 62 C155 72, 162 92, 158 112 C154 132, 138 150, 115 158 C92 166, 68 154, 52 138 C38 122, 38 102, 48 88" stroke="#6B3FA0" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <ellipse cx="105" cy="110" rx="42" ry="24" stroke="#6B3FA0" stroke-width="6" fill="none"/>
-          <circle cx="112" cy="112" r="12" fill="#6B3FA0"/>
-        </g>
-        <circle cx="162" cy="38" r="8" fill="#6B3FA0"/>
-        <circle cx="28" cy="170" r="4.5" fill="#6B3FA0" opacity="0.7"/>
-        <circle cx="28" cy="170" r="10" stroke="#6B3FA0" stroke-width="1.5" fill="none" opacity="0.3"/>
-        <circle cx="28" cy="170" r="16" stroke="#6B3FA0" stroke-width="1" fill="none" opacity="0.15"/>
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Trail gradients: purple fading out -->
+          <linearGradient id="trail1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6B3FA0" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#6B3FA0" stop-opacity="0.5"/>
+          </linearGradient>
+          <linearGradient id="trail2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6B3FA0" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#6B3FA0" stop-opacity="0.35"/>
+          </linearGradient>
+          <linearGradient id="trail3" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6B3FA0" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#6B3FA0" stop-opacity="0.25"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Orbit rings (faint) -->
+        <circle cx="100" cy="100" r="40" stroke="#6B3FA0" stroke-width="0.5" fill="none" opacity="0.12"/>
+        <circle cx="100" cy="100" r="65" stroke="#6B3FA0" stroke-width="0.4" fill="none" opacity="0.09"/>
+        <circle cx="100" cy="100" r="88" stroke="#6B3FA0" stroke-width="0.3" fill="none" opacity="0.06"/>
+
+        <!-- Orbit trail arcs — purple, animated to follow each planet -->
+        <!-- Inner trail -->
+        <circle cx="100" cy="100" r="40" stroke="url(#trail1)" stroke-width="2.5" fill="none"
+                stroke-dasharray="60 192" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate"
+            from="0 100 100" to="360 100 100" dur="6s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Middle trail -->
+        <circle cx="100" cy="100" r="65" stroke="url(#trail2)" stroke-width="2" fill="none"
+                stroke-dasharray="80 328" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate"
+            from="0 100 100" to="360 100 100" dur="12s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Outer trail -->
+        <circle cx="100" cy="100" r="88" stroke="url(#trail3)" stroke-width="1.5" fill="none"
+                stroke-dasharray="70 483" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate"
+            from="0 100 100" to="360 100 100" dur="20s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Sun -->
+        <circle cx="100" cy="100" r="14" fill="#e0803a" opacity="0.12"/>
+        <circle cx="100" cy="100" r="10" fill="#e0803a" opacity="0.25"/>
+        <circle cx="100" cy="100" r="7" fill="#e0803a"/>
+
+        <!-- Planet 1 — inner -->
+        <circle r="4" fill="#e0803a" opacity="0.9">
+          <animateMotion dur="6s" repeatCount="indefinite"
+            path="M100,60 A40,40 0 1,1 99.99,60"/>
+        </circle>
+
+        <!-- Planet 2 — middle -->
+        <circle r="5.5" fill="#e0803a" opacity="0.65">
+          <animateMotion dur="12s" repeatCount="indefinite"
+            path="M100,35 A65,65 0 1,1 99.99,35"/>
+        </circle>
+
+        <!-- Planet 3 — outer -->
+        <circle r="3.5" fill="#e0803a" opacity="0.45">
+          <animateMotion dur="20s" repeatCount="indefinite"
+            path="M100,12 A88,88 0 1,1 99.99,12"/>
+        </circle>
       </svg>
     </div>
 
@@ -755,10 +484,11 @@
       <div><span class="subtitle-line" data-text="Astrophotographer"></span></div>
     </div>
 
+    <!-- NAV — always visible, centered -->
     <div id="menu">
       <a onclick="showPanel('about')">about</a>
-      <a onclick="showPanel('work')">work</a>
-      <a onclick="showPanel('portfolio')">portfolio</a>
+      <a onclick="showPanel('projects')">projects</a>
+      <a href="https://anssiahokas.github.io/astro">portfolio</a>
     </div>
 
     <div class="social-row">
@@ -777,68 +507,115 @@
     </div>
   </div>
 
-  <!-- ABOUT PANEL -->
+  <!-- ==================== ABOUT PANEL ==================== -->
   <div id="about_container" class="container">
     <button class="panel-close" onclick="closePanel('about')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       close
     </button>
     <h1>about.</h1>
+
     <section>
       <div class="section-sub">Who I Am</div>
-      <p>
-        I'm an analytical engineer and data product owner at a Nordic insurance company, currently in a dual role — building data pipelines for risk and pricing analytics while owning data products on a Guidewire platform with ~80 people.
-      </p>
-      <p style="margin-top:1rem; opacity:0.7;">
-        My background spans claims handling, product pricing, and solution analysis, giving me an end-to-end view of insurance from the ground up. Outside of work I'm exploring AI agents, quantum computing, and astrophotography.
-      </p>
+      <p>Analytical engineer and data product owner with 9+ years in the Nordic insurance industry. Currently in a dual role — building data pipelines for risk and pricing analytics while owning data products on a Guidewire platform with ~80 people.</p>
     </section>
+
     <section>
-      <div class="section-sub">Journey</div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-year">2016</div>
-          <div class="tl-role">Claims Handler</div>
-          <div class="tl-desc">Handling personal insurance claims for 3.5 years.</div>
+      <div class="section-sub">Experience</div>
+      <div class="role-timeline">
+
+        <!-- ====== ROLE 1: Claims Handler (no subroles) ====== -->
+        <div class="role-group">
+          <div class="role-header">
+            <div class="role-dot"></div>
+            <div class="role-info">
+              <div class="role-year">2016 – 2018</div><!-- EDIT DATE -->
+              <div class="role-title">Claims Handler</div>
+              <div class="role-desc">Handling personal insurance claims, learning the business end to end.</div>
+            </div>
+          </div>
         </div>
-        <div class="tl-item">
-          <div class="tl-year">2018</div>
-          <div class="tl-role">Analyst Trainee · Product & Pricing</div>
-          <div class="tl-desc">Led a patient insurance project. Built an ML model to track potential customers.</div>
+
+        <!-- ====== ROLE 2: Solution Analyst (2 subroles) ====== -->
+        <div class="role-group">
+          <div class="role-header">
+            <div class="role-dot"></div>
+            <div class="role-info">
+              <div class="role-year">2018 – 2025</div><!-- EDIT DATE -->
+              <div class="role-title">Solution Analyst</div>
+              <div class="role-desc">Product & pricing unit — system responsible for calculation and data systems.</div>
+            </div>
+          </div>
+          <div class="subrole-list">
+            <div class="subrole">
+              <div class="sub-year">2018 – 2019</div><!-- EDIT DATE -->
+              <div class="sub-title">Analyst Trainee</div>
+              <div class="sub-desc">Led a patient insurance project. Built an ML model to track potential customers.</div>
+            </div>
+            <div class="subrole">
+              <div class="sub-year">2019 – 2025</div><!-- EDIT DATE -->
+              <div class="sub-title">Solution Analyst</div>
+              <div class="sub-desc">Business system responsible for calculation and data systems powering personal insurance.</div>
+            </div>
+          </div>
         </div>
-        <div class="tl-item">
-          <div class="tl-year">2019</div>
-          <div class="tl-role">Solution Analyst</div>
-          <div class="tl-desc">System responsible for calculation and data systems across personal insurance.</div>
+
+        <!-- ====== ROLE 3: AE & PO (2 subroles, current) ====== -->
+        <div class="role-group current">
+          <div class="role-header">
+            <div class="role-dot"></div>
+            <div class="role-info">
+              <div class="role-year">2025 – Present</div><!-- EDIT DATE -->
+              <div class="role-title">Analytical Engineer &amp; Data Product Owner</div>
+              <div class="role-desc">Dual role in a ~80-person Guidewire development program.</div>
+            </div>
+          </div>
+          <div class="subrole-list">
+            <div class="subrole">
+              <div class="sub-year">2025 – Present</div><!-- EDIT DATE -->
+              <div class="sub-title">Analytical Engineer</div>
+              <div class="sub-desc">Risk & pricing data team — building pipelines for analytics.</div>
+            </div>
+            <div class="subrole">
+              <div class="sub-year">2025 – Present</div><!-- EDIT DATE -->
+              <div class="sub-title">Product Owner</div>
+              <div class="sub-desc">Owning data products built on a Guidewire platform.</div>
+            </div>
+          </div>
         </div>
-        <div class="tl-item">
-          <div class="tl-year">2025</div>
-          <div class="tl-role">Analytical Engineer</div>
-          <div class="tl-desc">Risk & pricing data team — building analytics pipelines.</div>
-        </div>
-        <div class="tl-item current">
-          <div class="tl-year">Now</div>
-          <div class="tl-role">Analytical Engineer & Data Product Owner</div>
-          <div class="tl-desc">Dual role in a ~80-person Guidewire development program.</div>
-        </div>
-      </div>
+
+      </div><!-- /role-timeline -->
     </section>
+
     <section>
       <div class="section-sub">Education</div>
-      <div class="tl-item" style="padding-left:0;">
-        <div class="tl-year">M.Sc. Economics</div>
-        <div class="tl-role">Mathematical Economics & Statistics</div>
-        <div class="tl-desc">Thesis: Neural networks for bankruptcy prediction, interpreted via game theory</div>
-      </div>
-      <div class="tl-item" style="padding-left:0; margin-top:1.5rem;">
-        <div class="tl-year">B.B.A. Finance & Accounting</div>
-        <div class="tl-role">Business Administration</div>
-        <div class="tl-desc">Thesis: Balanced Scorecard for a cement truck manufacturer</div>
+      <div class="role-timeline">
+        <div class="role-group">
+          <div class="role-header">
+            <div class="role-dot"></div>
+            <div class="role-info">
+              <div class="role-year">2022</div>
+              <div class="role-title">M.Sc. Economics</div>
+              <div class="role-desc">Minors in mathematical economics & statistics. Thesis: Neural networks for bankruptcy prediction, interpreted via game theory.</div>
+            </div>
+          </div>
+        </div>
+        <div class="role-group">
+          <div class="role-header">
+            <div class="role-dot"></div>
+            <div class="role-info">
+              <div class="role-year">2017</div>
+              <div class="role-title">B.B.A. Finance &amp; Accounting</div>
+              <div class="role-desc">Thesis: Balanced Scorecard for a cement truck manufacturer.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+
     <section>
       <div class="section-sub">Skills</div>
-      <div id="skills-list">
+      <div class="skill-list">
         <span class="skill-pill">Python</span>
         <span class="skill-pill">SQL</span>
         <span class="skill-pill">dbt</span>
@@ -852,250 +629,108 @@
     </section>
   </div>
 
-  <!-- WORK PANEL -->
-  <div id="work_container" class="container">
-    <button class="panel-close" onclick="closePanel('work')">
+  <!-- ==================== PROJECTS PANEL ==================== -->
+  <div id="projects_container" class="container">
+    <button class="panel-close" onclick="closePanel('projects')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       close
     </button>
-    <h1>work.</h1>
+    <h1>projects.</h1>
+
     <section>
-      <div class="section-sub">Projects</div>
-      <div class="work-item">
-        <h3>Project One</h3>
-        <p>Brief description of what this project does.</p>
+      <div class="section-sub">Featured Work</div>
+
+      <!-- === PROJECT 1 (with subprojects) === Copy this block to add more === -->
+      <a href="https://anssiahokas.github.io/project_1" class="project-card">
+        <h3>Project One <span class="arrow">→</span></h3>
+        <p>Brief description of the main project and what it does overall.</p>
         <div class="tech-tags">
           <span class="tech-tag">Python</span>
           <span class="tech-tag">dbt</span>
           <span class="tech-tag">SQL</span>
         </div>
-        <div class="work-buttons">
-          <button class="btn_one" onclick="window.open('https://github.com/AnssiAhokas','_blank')">View on GitHub</button>
-        </div>
+      </a>
+      <!-- Subprojects for Project 1 — each links to its own subpage -->
+      <div class="subproject-list">
+        <a href="https://anssiahokas.github.io/project_1/data_pipeline" class="subproject">
+          <div class="sub-title">Data Pipeline Module <span class="arrow">→</span></div>
+          <div class="sub-desc">ETL pipeline that ingests raw claims data and transforms it for analytics.</div>
+          <div class="tech-tags">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">dbt</span>
+          </div>
+        </a>
+        <a href="https://anssiahokas.github.io/project_1/ml_model" class="subproject">
+          <div class="sub-title">ML Prediction Model <span class="arrow">→</span></div>
+          <div class="sub-desc">Bayesian model for predicting claim severity based on historical patterns.</div>
+          <div class="tech-tags">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">ML</span>
+          </div>
+        </a>
+        <a href="https://anssiahokas.github.io/project_1/dashboard" class="subproject">
+          <div class="sub-title">Analytics Dashboard <span class="arrow">→</span></div>
+          <div class="sub-desc">Interactive dashboard for risk & pricing team to explore model outputs.</div>
+          <div class="tech-tags">
+            <span class="tech-tag">SQL</span>
+            <span class="tech-tag">JavaScript</span>
+          </div>
+        </a>
       </div>
-      <div class="work-item">
-        <h3>Project Two</h3>
+
+      <!-- === PROJECT 2 (no subprojects) === -->
+      <a href="https://anssiahokas.github.io/project_2" class="project-card">
+        <h3>Project Two <span class="arrow">→</span></h3>
         <p>Brief description of what this project does.</p>
         <div class="tech-tags">
           <span class="tech-tag">Python</span>
           <span class="tech-tag">ML</span>
         </div>
-        <div class="work-buttons">
-          <button class="btn_one" onclick="window.open('https://github.com/AnssiAhokas','_blank')">View on GitHub</button>
-        </div>
-      </div>
-      <div class="work-item">
-        <h3>Project Three</h3>
+      </a>
+
+      <!-- === PROJECT 3 === -->
+      <a href="https://anssiahokas.github.io/project_3" class="project-card">
+        <h3>Project Three <span class="arrow">→</span></h3>
         <p>Brief description of what this project does.</p>
         <div class="tech-tags">
           <span class="tech-tag">JavaScript</span>
           <span class="tech-tag">HTML</span>
           <span class="tech-tag">CSS</span>
         </div>
-        <div class="work-buttons">
-          <button class="btn_one" onclick="window.open('https://github.com/AnssiAhokas','_blank')">View on GitHub</button>
-        </div>
-      </div>
+      </a>
+
     </section>
-  </div>
-
-  <!-- PORTFOLIO PANEL — ASTROPHOTOGRAPHY -->
-  <div id="portfolio_container" class="container">
-    <button class="panel-close" onclick="closePanel('portfolio')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      close
-    </button>
-
-    <div class="astro-hero">
-      <h1>Astrophotography</h1>
-      <p>Deep-sky imaging · Nordic skies</p>
-    </div>
-
-    <div class="astro-grid">
-
-      <!-- Row 1: wide + square -->
-      <div class="astro-cell wide">
-        <div class="astro-placeholder">
-          <svg class="constellation" viewBox="0 0 400 200">
-            <circle cx="60" cy="40" r="2" fill="#A88BC7"/>
-            <circle cx="120" cy="80" r="2.5" fill="#A88BC7"/>
-            <circle cx="200" cy="50" r="1.5" fill="#A88BC7"/>
-            <circle cx="280" cy="90" r="2" fill="#A88BC7"/>
-            <circle cx="340" cy="60" r="3" fill="#A88BC7"/>
-            <line x1="60" y1="40" x2="120" y2="80" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="120" y1="80" x2="200" y2="50" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="200" y1="50" x2="280" y2="90" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="280" y1="90" x2="340" y2="60" stroke="#A88BC7" stroke-width="0.5"/>
-          </svg>
-        </div>
-        <div class="astro-label">
-          <h3>Orion Nebula</h3>
-          <span>M42 · 120 × 30s · ISO 1600</span>
-        </div>
-      </div>
-      <div class="astro-cell">
-        <div class="astro-placeholder">
-          <svg class="constellation" viewBox="0 0 200 200">
-            <circle cx="100" cy="50" r="2.5" fill="#A88BC7"/>
-            <circle cx="60" cy="100" r="2" fill="#A88BC7"/>
-            <circle cx="140" cy="100" r="2" fill="#A88BC7"/>
-            <circle cx="100" cy="150" r="2" fill="#A88BC7"/>
-            <line x1="100" y1="50" x2="60" y2="100" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="100" y1="50" x2="140" y2="100" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="60" y1="100" x2="100" y2="150" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="140" y1="100" x2="100" y2="150" stroke="#A88BC7" stroke-width="0.5"/>
-          </svg>
-        </div>
-        <div class="astro-label">
-          <h3>Andromeda Galaxy</h3>
-          <span>M31 · 200 × 60s · ISO 800</span>
-        </div>
-      </div>
-
-      <!-- Row 2: square + square + tall -->
-      <div class="astro-cell">
-        <div class="astro-placeholder">
-          <svg class="constellation" viewBox="0 0 200 200">
-            <circle cx="100" cy="80" r="3" fill="#A88BC7"/>
-            <circle cx="70" cy="120" r="1.5" fill="#A88BC7"/>
-            <circle cx="130" cy="120" r="1.5" fill="#A88BC7"/>
-            <line x1="70" y1="120" x2="100" y2="80" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="130" y1="120" x2="100" y2="80" stroke="#A88BC7" stroke-width="0.5"/>
-          </svg>
-        </div>
-        <div class="astro-label">
-          <h3>Pleiades</h3>
-          <span>M45 · 80 × 45s · ISO 1600</span>
-        </div>
-      </div>
-      <div class="astro-cell">
-        <div class="astro-placeholder">
-          <svg class="constellation" viewBox="0 0 200 200">
-            <circle cx="100" cy="60" r="2" fill="#A88BC7"/>
-            <circle cx="60" cy="140" r="2" fill="#A88BC7"/>
-            <circle cx="140" cy="140" r="2" fill="#A88BC7"/>
-            <circle cx="100" cy="100" r="4" fill="rgba(107,63,160,0.3)"/>
-            <circle cx="100" cy="100" r="15" stroke="#A88BC7" stroke-width="0.3" fill="none"/>
-            <circle cx="100" cy="100" r="30" stroke="#A88BC7" stroke-width="0.2" fill="none"/>
-          </svg>
-        </div>
-        <div class="astro-label">
-          <h3>Ring Nebula</h3>
-          <span>M57 · 150 × 30s · ISO 3200</span>
-        </div>
-      </div>
-      <div class="astro-cell tall">
-        <div class="astro-placeholder">
-          <svg class="constellation" viewBox="0 0 200 400">
-            <circle cx="100" cy="60" r="2" fill="#A88BC7"/>
-            <circle cx="80" cy="140" r="2.5" fill="#A88BC7"/>
-            <circle cx="120" cy="200" r="2" fill="#A88BC7"/>
-            <circle cx="90" cy="280" r="1.5" fill="#A88BC7"/>
-            <circle cx="110" cy="340" r="2" fill="#A88BC7"/>
-            <line x1="100" y1="60" x2="80" y2="140" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="80" y1="140" x2="120" y2="200" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="120" y1="200" x2="90" y2="280" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="90" y1="280" x2="110" y2="340" stroke="#A88BC7" stroke-width="0.5"/>
-          </svg>
-        </div>
-        <div class="astro-label">
-          <h3>Milky Way Core</h3>
-          <span>Panorama · 50mm · f/2.8</span>
-        </div>
-      </div>
-
-      <!-- Row 3: square + wide -->
-      <div class="astro-cell">
-        <div class="astro-placeholder">
-          <svg class="constellation" viewBox="0 0 200 200">
-            <circle cx="60" cy="80" r="2" fill="#A88BC7"/>
-            <circle cx="140" cy="80" r="2" fill="#A88BC7"/>
-            <circle cx="100" cy="140" r="2.5" fill="#A88BC7"/>
-            <circle cx="40" cy="140" r="1.5" fill="#A88BC7"/>
-            <circle cx="160" cy="140" r="1.5" fill="#A88BC7"/>
-            <line x1="60" y1="80" x2="140" y2="80" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="60" y1="80" x2="40" y2="140" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="140" y1="80" x2="160" y2="140" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="60" y1="80" x2="100" y2="140" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="140" y1="80" x2="100" y2="140" stroke="#A88BC7" stroke-width="0.5"/>
-          </svg>
-        </div>
-        <div class="astro-label">
-          <h3>Crab Nebula</h3>
-          <span>M1 · 100 × 60s · ISO 1600</span>
-        </div>
-      </div>
-      <div class="astro-cell wide">
-        <div class="astro-placeholder">
-          <svg class="constellation" viewBox="0 0 400 200">
-            <circle cx="50" cy="100" r="2" fill="#A88BC7"/>
-            <circle cx="130" cy="60" r="3" fill="#A88BC7"/>
-            <circle cx="200" cy="120" r="2" fill="#A88BC7"/>
-            <circle cx="270" cy="70" r="2.5" fill="#A88BC7"/>
-            <circle cx="350" cy="100" r="2" fill="#A88BC7"/>
-            <line x1="50" y1="100" x2="130" y2="60" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="130" y1="60" x2="200" y2="120" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="200" y1="120" x2="270" y2="70" stroke="#A88BC7" stroke-width="0.5"/>
-            <line x1="270" y1="70" x2="350" y2="100" stroke="#A88BC7" stroke-width="0.5"/>
-          </svg>
-        </div>
-        <div class="astro-label">
-          <h3>Northern Lights</h3>
-          <span>Aurora borealis · Finnish Lapland · 15mm</span>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="astro-footer">Replace placeholders with your astrophotos — each cell is an img container</div>
   </div>
 
   <!-- FOOTER -->
   <div id="footer">© 2026 Anssi Ahokas</div>
 
-  <!-- SCRIPTS -->
+  <!-- ==================== SCRIPTS ==================== -->
   <script>
-    // ===== TYPEWRITER SUBTITLES =====
     function typeSubtitles() {
       const lines = document.querySelectorAll('.subtitle-line');
       let delay = 0;
-      lines.forEach((line, i) => {
+      lines.forEach((line) => {
         const text = line.getAttribute('data-text');
         const charDelay = 40;
-        const totalTime = text.length * charDelay;
-
         setTimeout(() => {
-          let charIndex = 0;
-          line.style.width = 'auto';
-          line.style.maxWidth = '0';
-          line.textContent = '';
-
-          // Measure full width
+          let ci = 0;
+          line.style.width = 'auto'; line.style.maxWidth = '0'; line.textContent = '';
           line.textContent = text;
-          const fullWidth = line.scrollWidth;
-          line.textContent = '';
-          line.style.maxWidth = '0';
-
-          const typeInterval = setInterval(() => {
-            charIndex++;
-            line.textContent = text.slice(0, charIndex);
-            line.style.maxWidth = fullWidth + 'px';
-            if (charIndex >= text.length) {
-              clearInterval(typeInterval);
-              line.classList.add('typed');
-            }
+          const fw = line.scrollWidth;
+          line.textContent = ''; line.style.maxWidth = '0';
+          const iv = setInterval(() => {
+            ci++; line.textContent = text.slice(0, ci); line.style.maxWidth = fw + 'px';
+            if (ci >= text.length) { clearInterval(iv); line.classList.add('typed'); }
           }, charDelay);
         }, delay);
-
         delay += text.length * 40 + 300;
       });
     }
 
-    // ===== PANEL FUNCTIONS =====
     const panelMap = {
-      about: { el: '#about_container', in: 'slideInLeft', out: 'slideOutLeft' },
-      work: { el: '#work_container', in: 'slideInLeft', out: 'slideOutLeft' },
-      portfolio: { el: '#portfolio_container', in: 'slideInUp', out: 'slideOutDown' }
+      about:     { el: '#about_container',     in: 'slideInLeft', out: 'slideOutLeft' },
+      projects:  { el: '#projects_container',   in: 'slideInLeft', out: 'slideOutLeft' }
     };
 
     function showPanel(name) {
@@ -1106,109 +741,56 @@
     function closePanel(name) {
       const p = panelMap[name];
       $(p.el).addClass('animated ' + p.out);
-      setTimeout(() => {
-        $(p.el).removeClass('animated ' + p.out).css('display','none');
-      }, 800);
+      setTimeout(() => { $(p.el).removeClass('animated ' + p.out).css('display','none'); }, 800);
     }
-
-    // Close panels with Escape key
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        Object.keys(panelMap).forEach(k => closePanel(k));
-      }
+      if (e.key === 'Escape') Object.keys(panelMap).forEach(k => closePanel(k));
     });
 
-    // ===== DARK MODE =====
     function toggleTheme() {
-      const html = document.documentElement;
-      const isDark = html.getAttribute('data-theme') === 'dark';
-      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      localStorage.setItem('theme', isDark ? 'light' : 'dark');
-      updateParticles(!isDark);
+      const h = document.documentElement;
+      const d = h.getAttribute('data-theme') === 'dark';
+      h.setAttribute('data-theme', d ? 'light' : 'dark');
+      localStorage.setItem('theme', d ? 'light' : 'dark');
+      updateParticles(!d);
     }
-
     function updateParticles(dark) {
-      if (window.pJSDom && window.pJSDom.length > 0) {
+      if (window.pJSDom && window.pJSDom.length) {
         const p = window.pJSDom[0].pJS.particles;
-        const color = dark ? '#8255b8' : '#a88bc7';
-        p.color.value = color;
-        p.line_linked.color = color;
-        p.array.forEach(function(pt) {
-          pt.color.value = color;
-          pt.color.rgb = hexToRgb(color);
-        });
-        window.pJSDom[0].pJS.particles.line_linked.color_rgb_line = hexToRgb(color);
+        const c = dark ? '#8255b8' : '#a88bc7';
+        p.color.value = c; p.line_linked.color = c;
+        p.array.forEach(pt => { pt.color.value = c; pt.color.rgb = hexToRgb(c); });
+        window.pJSDom[0].pJS.particles.line_linked.color_rgb_line = hexToRgb(c);
       }
     }
+    function hexToRgb(h) { return {r:parseInt(h.slice(1,3),16),g:parseInt(h.slice(3,5),16),b:parseInt(h.slice(5,7),16)}; }
+    (function(){ if(localStorage.getItem('theme')==='dark') document.documentElement.setAttribute('data-theme','dark'); })();
 
-    function hexToRgb(hex) {
-      return {
-        r: parseInt(hex.slice(1,3), 16),
-        g: parseInt(hex.slice(3,5), 16),
-        b: parseInt(hex.slice(5,7), 16)
-      };
-    }
-
-    // Restore theme
-    (function() {
-      if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    })();
-
-    // ===== LOADING =====
     setTimeout(function(){
       $('#loading').addClass('animated fadeOut');
-      setTimeout(function(){
-        $('#loading').css('display','none');
-        typeSubtitles();
-      }, 600);
+      setTimeout(function(){ $('#loading').css('display','none'); typeSubtitles(); }, 600);
     }, 1800);
   </script>
 
-  <!-- PARTICLES -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
   <script>
     particlesJS('particles-js', {
       "particles": {
         "number": { "value": 80, "density": { "enable": true, "value_area": 3000 } },
-        "color": { "value": "#a88bc7" },
-        "shape": { "type": "circle" },
-        "opacity": {
-          "value": 0.5, "random": true,
-          "anim": { "enable": true, "speed": 0.3, "opacity_min": 0, "sync": false }
-        },
-        "size": {
-          "value": 2.5, "random": true,
-          "anim": { "enable": true, "speed": 0.5, "size_min": 0.5, "sync": false }
-        },
-        "line_linked": {
-          "enable": true, "distance": 200,
-          "color": "#a88bc7", "opacity": 0.06, "width": 1
-        },
-        "move": {
-          "enable": true, "speed": 0.4,
-          "direction": "none", "random": true,
-          "straight": false, "out_mode": "out"
-        }
+        "color": { "value": "#a88bc7" }, "shape": { "type": "circle" },
+        "opacity": { "value": 0.5, "random": true, "anim": { "enable": true, "speed": 0.3, "opacity_min": 0, "sync": false } },
+        "size": { "value": 2.5, "random": true, "anim": { "enable": true, "speed": 0.5, "size_min": 0.5, "sync": false } },
+        "line_linked": { "enable": true, "distance": 200, "color": "#a88bc7", "opacity": 0.06, "width": 1 },
+        "move": { "enable": true, "speed": 0.4, "direction": "none", "random": true, "straight": false, "out_mode": "out" }
       },
       "interactivity": {
         "detect_on": "canvas",
-        "events": {
-          "onhover": { "enable": true, "mode": "grab" },
-          "onclick": { "enable": true, "mode": "push" },
-          "resize": true
-        },
-        "modes": {
-          "grab": { "distance": 180, "line_linked": { "opacity": 0.2 } },
-          "push": { "particles_nb": 2 }
-        }
+        "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+        "modes": { "grab": { "distance": 180, "line_linked": { "opacity": 0.2 } }, "push": { "particles_nb": 2 } }
       },
       "retina_detect": true
     });
-    if (localStorage.getItem('theme') === 'dark') {
-      setTimeout(function(){ updateParticles(true); }, 100);
-    }
+    if(localStorage.getItem('theme')==='dark') setTimeout(()=>updateParticles(true),100);
   </script>
 </body>
 </html>
