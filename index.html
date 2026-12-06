@@ -126,7 +126,7 @@
     .panel {
       position: fixed; inset: 0; z-index: 10; overflow-y: auto;
       background: linear-gradient(90deg, rgba(5,5,6,.55), rgba(5,5,6,.15) 75%);
-      opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s;
+      opacity: 0; visibility: hidden; transition: opacity .4s ease .2s, visibility 0s linear .6s;   /* closing waits a moment for the dot to take off */
     }
     .panel.open { opacity: 1; visibility: visible; transition: opacity .6s ease .15s, visibility 0s; }
     .panel-top {
@@ -273,7 +273,7 @@
 
     <div class="doc">
       <div style="display:flex;flex-direction:column;gap:28px">
-        <h1><span class="line"><span>About me</span></span></h1>
+        <h1><span class="line"><span>About me<span class="dot" aria-hidden="true"></span></span></span></h1>
         <p class="intro rv">Analytical engineer and data product owner with 10+ years in the Nordic insurance industry. I build analytical data marts for analysts across the Nordics and lead a data squad that turns raw Guidewire data into ready-to-use data products on Databricks.</p>
       </div>
 
@@ -341,7 +341,7 @@
     <div class="panel-top"><a class="name" href="#">Anssi Ahokas</a><button class="close" data-close>Close</button></div>
 
     <div class="doc">
-      <h1><span class="line"><span>Blog</span></span></h1>
+      <h1><span class="line"><span>Blog<span class="dot" aria-hidden="true"></span></span></span></h1>
 
       <div class="sec">
         <h2>Posts</h2>
@@ -407,21 +407,25 @@
     document.querySelector('[data-sheet-close]').addEventListener('click', () => { closeSheet(); Dot.land(250); });
 
     function show(name) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('open', p.id === name));
+      document.querySelectorAll('.panel').forEach(p => {
+        if (p.id !== name && p.classList.contains('open')) Dot.takeOff(p);
+        p.classList.toggle('open', p.id === name);
+      });
       document.body.classList.add('has-panel');
-      Dot.takeOff();
+      Dot.takeOff();                                   // the name's dot leaves …
+      Dot.land(1100, document.getElementById(name));   // … and the panel title's dot lands
       closeSheet();
       const p = document.getElementById(name);
       if (p) { p.scrollTop = 0; p.querySelector('.close').focus({ preventScroll: true }); }
     }
     function hideAll() {
-      document.querySelectorAll('.panel.open').forEach(p => p.classList.remove('open'));
+      document.querySelectorAll('.panel.open').forEach(p => { Dot.takeOff(p); p.classList.remove('open'); });
       document.body.classList.remove('has-panel');
-      Dot.land(300);
+      Dot.land(450);
       if (location.hash) history.pushState('', document.title, location.pathname);
     }
     let firstLoad = true;
-    function route() { const h = location.hash.slice(1); if (h === 'about' || h === 'blog') show(h); else { document.querySelectorAll('.panel').forEach(p => p.classList.remove('open')); document.body.classList.remove('has-panel'); Dot.land(firstLoad ? 1400 : 300); } firstLoad = false; }
+    function route() { const h = location.hash.slice(1); if (h === 'about' || h === 'blog') show(h); else { document.querySelectorAll('.panel.open').forEach(p => { Dot.takeOff(p); p.classList.remove('open'); }); document.body.classList.remove('has-panel'); Dot.land(firstLoad ? 1400 : 450); } firstLoad = false; }
     addEventListener('hashchange', route);
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', hideAll));
     addEventListener('keydown', e => { if (e.key === 'Escape') { hideAll(); closeSheet(); } });
