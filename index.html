@@ -58,6 +58,15 @@
     @view-transition { navigation: auto; }
     #skywrap { view-transition-name: sky; }
 
+    /* Darker sky behind the text (title bottom-left, menu at the top) so the
+       moving star trails never fight with the letters. */
+    #skywrap::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(5,5,6,.85), rgba(5,5,6,0) 160px),
+        radial-gradient(120% 80% at 0% 100%, rgba(5,5,6,.9) 0%, rgba(5,5,6,.7) 40%, rgba(5,5,6,0) 75%);
+    }
+
     /* ===== HEADER ===== */
     .top {
       position: fixed; top: 0; left: 0; right: 0; z-index: 5;
@@ -98,23 +107,25 @@
     .sheet {
       position: fixed; inset: 0; z-index: 20; background: rgba(5,5,6,.35);
       display: flex; flex-direction: column; padding: 24px var(--pad) 32px;
-      opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s;
+      opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s;
     }
-    .sheet.open { opacity: 1; visibility: visible; transition: opacity .5s ease, visibility 0s; }
+    .sheet.open { opacity: 1; visibility: visible; transition: opacity .45s ease .35s, visibility 0s; }
     body.has-sheet #skywrap { opacity: .5; }
     body.has-sheet #landing { opacity: 0; pointer-events: none; }
     .sheet .row { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
     .sheet nav { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
     .sheet nav a {
-      display: block; overflow: hidden; padding-bottom: .04em;
+      display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.12em;
       color: var(--ink); font-size: min(64px, 14vw); font-weight: 600; font-stretch: 72%;
       letter-spacing: -.03em; line-height: 1;
     }
-    .sheet nav a > span { display: block; transform: translateY(105%); }
-    .sheet.open nav a > span { animation: up .9s var(--ease) both; }
-    .sheet.open nav a:nth-child(1) > span { animation-delay: .1s; }
-    .sheet.open nav a:nth-child(2) > span { animation-delay: .18s; }
-    .sheet.open nav a:nth-child(3) > span { animation-delay: .26s; }
+    /* Links slide up when the menu opens. When it closes they stay put while the
+       menu fades, and only reset afterwards (no jump). */
+    .sheet nav a > span { display: block; transform: translateY(110%); transition: transform 0s linear .3s; }
+    .sheet.open nav a > span { transform: none; transition: transform .9s var(--ease) calc(var(--d, .1s) + .35s); }
+    .sheet nav a:nth-child(2) > span { --d: .18s; }
+    .sheet nav a:nth-child(3) > span { --d: .26s; }
+    body.has-sheet #landing { transition: opacity .25s ease .1s; }
 
     /* ===== PANELS (about / blog) ===== */
     /* The sky stays put; the landing fades out and the panel fades in over it. */
