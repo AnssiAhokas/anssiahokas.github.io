@@ -98,17 +98,17 @@
     }
 
     /* ===== PANELS (about / projects) ===== */
+    /* The sky stays put; the landing fades out and the panel fades in over it. */
+    #skywrap { position: fixed; inset: 0; transition: opacity .9s ease; }
+    body.has-panel #skywrap { opacity: .5; }
+    #landing { transition: opacity .5s ease; }
+    body.has-panel #landing { opacity: 0; pointer-events: none; }
     .panel {
-      position: fixed; inset: 0; z-index: 10; background: var(--bg);
-      overflow-y: auto; display: none;
+      position: fixed; inset: 0; z-index: 10; overflow-y: auto;
+      background: linear-gradient(90deg, rgba(5,5,6,.55), rgba(5,5,6,.15) 75%);
+      opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s;
     }
-    .panel.open { display: block; animation: fade .35s ease both; }
-    .panel-sky { position: absolute; top: 0; left: 0; right: 0; height: 520px; pointer-events: none; }
-    .panel-sky svg { width: 100%; height: 100%; }
-    .panel-sky::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(rgba(5,5,6,0) 35%, var(--bg));
-    }
+    .panel.open { opacity: 1; visibility: visible; transition: opacity .6s ease .15s, visibility 0s; }
     .panel-top {
       position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline;
       padding: 36px var(--pad); font-size: 14px;
@@ -189,7 +189,8 @@
       .menu-btn { display: block; }
       .hero { bottom: 32px; gap: 22px; }
       .meta { flex-direction: column; padding-top: 16px; }
-      .panel-top { padding: 24px var(--pad); background: linear-gradient(var(--bg) 60%, rgba(5,5,6,0)); }
+      .panel-top { padding: 24px var(--pad); background: linear-gradient(rgba(5,5,6,.9) 55%, rgba(5,5,6,0)); }
+      .panel { background: rgba(5,5,6,.45); }
       .doc { padding-top: 120px; gap: 40px; }
       .intro { font-size: 17px; }
       .sec { flex-direction: column; gap: 22px; padding-top: 28px; }
@@ -208,7 +209,9 @@
 <body>
 
   <!-- SKY (star trails are drawn by the script at the bottom) -->
-  <svg id="sky" aria-hidden="true"><g id="trails"></g><circle id="pole" r="2.2" fill="#e8452c"/></svg>
+  <div id="skywrap"><svg id="sky" aria-hidden="true"><g id="trails"></g><circle id="pole" r="2.2" fill="#e8452c"/></svg></div>
+
+  <div id="landing">
 
   <!-- HEADER -->
   <header class="top">
@@ -239,6 +242,8 @@
     </div>
   </main>
 
+  </div><!-- /landing -->
+
   <!-- MOBILE MENU -->
   <div class="sheet" id="sheet">
     <div class="row"><span style="font-weight:600">Anssi Ahokas</span><button class="close" data-sheet-close>Close</button></div>
@@ -251,7 +256,6 @@
 
   <!-- ==================== ABOUT PANEL ==================== -->
   <section class="panel" id="about" aria-label="About">
-    <div class="panel-sky" aria-hidden="true"><svg class="mini-sky"></svg></div>
     <div class="panel-top"><a class="name" href="#">Anssi Ahokas</a><button class="close" data-close>Close</button></div>
 
     <div class="doc">
@@ -333,7 +337,6 @@
 
   <!-- ==================== PROJECTS PANEL ==================== -->
   <section class="panel" id="projects" aria-label="Projects">
-    <div class="panel-sky" aria-hidden="true"><svg class="mini-sky"></svg></div>
     <div class="panel-top"><a class="name" href="#">Anssi Ahokas</a><button class="close" data-close>Close</button></div>
 
     <div class="doc">
@@ -420,18 +423,6 @@
       const pole = document.getElementById('pole');
       pole.setAttribute('cx', cx); pole.setAttribute('cy', cy);
 
-      document.querySelectorAll('.mini-sky').forEach(svg => {
-        svg.setAttribute('viewBox', `0 0 ${W} 520`);
-        svg.innerHTML = '';
-        const g = document.createElementNS(NS, 'g'); g.id = ''; g.style.transformBox = 'view-box';
-        g.style.animation = 'spin 480s linear infinite';
-        svg.appendChild(g);
-        const mx = W * (phone ? 0.85 : 0.84), my = phone ? 90 : 120;
-        drawTrails(g, mx, my, phone ? 420 : 700, phone ? 70 : 110, phone ? 0.9 : 1);
-        const c = document.createElementNS(NS, 'circle');
-        c.setAttribute('cx', mx); c.setAttribute('cy', my); c.setAttribute('r', 2); c.setAttribute('fill', '#e8452c');
-        svg.appendChild(c);
-      });
     }
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(buildSky, 200); });
     buildSky();
@@ -449,15 +440,17 @@
 
     function show(name) {
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('open', p.id === name));
+      document.body.classList.add('has-panel');
       closeSheet();
       const p = document.getElementById(name);
       if (p) { p.scrollTop = 0; p.querySelector('.close').focus({ preventScroll: true }); }
     }
     function hideAll() {
       document.querySelectorAll('.panel.open').forEach(p => p.classList.remove('open'));
+      document.body.classList.remove('has-panel');
       if (location.hash) history.pushState('', document.title, location.pathname);
     }
-    function route() { const h = location.hash.slice(1); if (h === 'about' || h === 'projects') show(h); else document.querySelectorAll('.panel').forEach(p => p.classList.remove('open')); }
+    function route() { const h = location.hash.slice(1); if (h === 'about' || h === 'projects') show(h); else { document.querySelectorAll('.panel').forEach(p => p.classList.remove('open')); document.body.classList.remove('has-panel'); } }
     addEventListener('hashchange', route);
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', hideAll));
     addEventListener('keydown', e => { if (e.key === 'Escape') { hideAll(); closeSheet(); } });
