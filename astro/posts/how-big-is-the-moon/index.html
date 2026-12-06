@@ -34,10 +34,8 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* ===== SKY (shared, dimmed for reading) ===== */
-    #skywrap { position: fixed; inset: 0; opacity: .35; pointer-events: none; transition: opacity .9s ease; view-transition-name: sky; }
-    #sky { width: 100%; height: 100%; animation: fade 2.4s ease .1s both; }
-    .sky-continue #sky { animation: none; }
-    #trails { transform-box: view-box; animation: spin 480s linear infinite; }
+    #skywrap { position: fixed; inset: 0; will-change: opacity; opacity: .35; pointer-events: none; transition: opacity .9s ease; view-transition-name: sky; }
+    #sky { display: block; }   /* size, position and rotation are set by assets/sky.js */
     @view-transition { navigation: auto; }
     .page { transition: opacity .45s ease; }
     html.leaving .page { opacity: 0 !important; }
@@ -130,7 +128,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
-      #trails { animation: none; }
     }
   </style>
 </head>
