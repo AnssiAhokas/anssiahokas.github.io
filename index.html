@@ -81,16 +81,7 @@
       padding-top: 20px; border-top: 1px solid var(--rule);
       font-size: 13px; color: var(--ink-3); animation: fade 1s ease 1.6s both;
     }
-    .roles {
-      margin-top: -6px; font-size: 21px; font-weight: 400; font-stretch: 88%;
-      letter-spacing: .005em; color: rgba(242,239,234,.9); animation: fade 1.2s ease 1s both;
-    }
-    .roles span { white-space: nowrap; }
-    .roles i { font-style: normal; color: rgba(242,239,234,.3); margin: 0 .35em; }
-    .meta .links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
-    .meta .links a { color: var(--red); }
-    .meta .links a:hover, .meta .links a:focus-visible { color: var(--ink); }
-    .meta small { font-size: 13px; }
+    .meta .links { display: flex; gap: 20px; }
 
     /* ===== MOBILE MENU ===== */
     .sheet {
@@ -200,11 +191,6 @@
       .menu-btn { display: block; }
       .hero { bottom: 32px; gap: 22px; }
       .meta { flex-direction: column; padding-top: 16px; }
-      /* one line on phones: size follows the screen width */
-      .roles { font-size: calc((100vw - 48px) / 29.5); letter-spacing: 0; white-space: nowrap; margin-top: -4px; }
-      .roles i { margin: 0 .25em; }
-      .meta .links, .meta small { font-size: calc((100vw - 48px) / 29.5); }
-      .meta .links { gap: 6px 18px; }
       .panel-top { padding: 24px var(--pad); background: linear-gradient(rgba(5,5,6,.9) 55%, rgba(5,5,6,0)); }
       .panel { background: rgba(5,5,6,.45); }
       .doc { padding-top: 120px; gap: 40px; }
@@ -246,15 +232,14 @@
       <span class="line"><span style="animation-delay:.3s">Anssi</span></span>
       <span class="line"><span style="animation-delay:.45s">Ahokas</span></span>
     </h1>
-    <p class="roles"><span>Analytical Engineer</span><i>·</i><span>Data Product Owner</span><i>·</i><span>Astrophotographer</span></p>
     <div class="meta">
+      <span>Analytical Engineer · Product Owner · Astrophotographer</span>
       <span class="links">
-        <a href="https://github.com/AnssiAhokas" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/anssi-ahokas/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://wa.me/YOUR_NUMBER" target="_blank" rel="noopener">WhatsApp ↗</a>
-        <a href="mailto:YOUR_EMAIL@example.com">Email ↗</a>
+        <a href="https://github.com/AnssiAhokas" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/anssi-ahokas/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://wa.me/YOUR_NUMBER" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:YOUR_EMAIL@example.com">Email</a>
       </span>
-      <small>© 2026 Anssi Ahokas</small>
     </div>
   </main>
 
@@ -330,7 +315,7 @@
         <div><p class="skills rv">Python, SQL, dbt, Spark, Machine Learning, Neural Networks, Bayesian Modeling, Guidewire, Git</p></div>
       </div>
 
-      <footer class="foot"><span>© 2026 Anssi Ahokas</span><button class="close" data-close style="padding:0;margin:0">Back to start</button></footer>
+      <footer class="foot"><span></span><button class="close" data-close style="padding:0;margin:0">Back to start</button></footer>
     </div>
   </section>
 
@@ -386,7 +371,7 @@
         </div>
       </div>
 
-      <footer class="foot"><span>© 2026 Anssi Ahokas</span><button class="close" data-close style="padding:0;margin:0">Back to start</button></footer>
+      <footer class="foot"><span></span><button class="close" data-close style="padding:0;margin:0">Back to start</button></footer>
     </div>
   </section>
 
