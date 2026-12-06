@@ -74,7 +74,7 @@
       font-size: clamp(88px, 13vw, 176px); line-height: .86; font-weight: 600;
       font-stretch: 72%; letter-spacing: -.035em;
     }
-    .line { display: block; overflow: hidden; padding-bottom: .04em; }
+    .line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.1em; }
     .line > span { display: block; animation: up 1.1s var(--ease) both; }
     .meta {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;
@@ -84,19 +84,30 @@
     .meta .links { display: flex; gap: 20px; }
 
     /* ===== MOBILE MENU ===== */
+    /* Same idea as the panels: the sky stays, the landing fades out and
+       the menu links slide up over the dimmed sky. */
     .sheet {
-      position: fixed; inset: 0; z-index: 20; background: var(--bg);
-      display: none; flex-direction: column; padding: 24px;
+      position: fixed; inset: 0; z-index: 20; background: rgba(5,5,6,.35);
+      display: flex; flex-direction: column; padding: 24px var(--pad) 32px;
+      opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s;
     }
-    .sheet.open { display: flex; animation: fade .3s ease both; }
+    .sheet.open { opacity: 1; visibility: visible; transition: opacity .5s ease, visibility 0s; }
+    body.has-sheet #skywrap { opacity: .5; }
+    body.has-sheet #landing { opacity: 0; pointer-events: none; }
     .sheet .row { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
-    .sheet nav { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+    .sheet nav { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
     .sheet nav a {
-      color: var(--ink); font-size: 64px; font-weight: 600; font-stretch: 72%;
+      display: block; overflow: hidden; padding-bottom: .04em;
+      color: var(--ink); font-size: min(64px, 14vw); font-weight: 600; font-stretch: 72%;
       letter-spacing: -.03em; line-height: 1;
     }
+    .sheet nav a > span { display: block; transform: translateY(105%); }
+    .sheet.open nav a > span { animation: up .9s var(--ease) both; }
+    .sheet.open nav a:nth-child(1) > span { animation-delay: .1s; }
+    .sheet.open nav a:nth-child(2) > span { animation-delay: .18s; }
+    .sheet.open nav a:nth-child(3) > span { animation-delay: .26s; }
 
-    /* ===== PANELS (about / projects) ===== */
+    /* ===== PANELS (about / blog) ===== */
     /* The sky stays put; the landing fades out and the panel fades in over it. */
     #skywrap { position: fixed; inset: 0; transition: opacity .9s ease; }
     body.has-panel #skywrap { opacity: .5; }
@@ -157,7 +168,6 @@
     .sub .desc { font-size: 14px; }
     .edu { display: flex; flex-direction: column; gap: 26px; }
     .edu .role { font-size: 24px; }
-    .skills { font-size: 18px; line-height: 1.7; font-weight: 300; color: var(--ink); max-width: 620px; }
 
     .projects { display: flex; flex-direction: column; gap: 32px; }
     .project { display: flex; flex-direction: column; gap: 6px; color: var(--ink); }
@@ -199,7 +209,6 @@
       .sec > h2 { width: auto; }
       .role { font-size: 24px; }
       .edu .role { font-size: 21px; }
-      .skills { font-size: 16px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -220,8 +229,8 @@
     <a class="name" href="#">Anssi Ahokas</a>
     <nav aria-label="Main">
       <a href="#about" data-open="about">About</a>
-      <a href="#projects" data-open="projects">Projects</a>
-      <a href="https://anssiahokas.github.io/astro">Portfolio</a>
+      <a href="#blog" data-open="blog">Blog</a>
+      <a href="https://anssiahokas.github.io/astro">Astrophotography</a>
     </nav>
     <button class="menu-btn" aria-expanded="false" aria-controls="sheet">Menu</button>
   </header>
@@ -249,9 +258,9 @@
   <div class="sheet" id="sheet">
     <div class="row"><span style="font-weight:600">Anssi Ahokas</span><button class="close" data-sheet-close>Close</button></div>
     <nav aria-label="Main">
-      <a href="#about" data-open="about">About</a>
-      <a href="#projects" data-open="projects">Projects</a>
-      <a href="https://anssiahokas.github.io/astro">Portfolio</a>
+      <a href="#about" data-open="about"><span>About</span></a>
+      <a href="#blog" data-open="blog"><span>Blog</span></a>
+      <a href="https://anssiahokas.github.io/astro"><span>Astrophotography</span></a>
     </nav>
   </div>
 
@@ -310,24 +319,19 @@
         </div>
       </div>
 
-      <div class="sec">
-        <h2>Skills</h2>
-        <div><p class="skills rv">Python, SQL, dbt, Spark, Machine Learning, Neural Networks, Bayesian Modeling, Guidewire, Git</p></div>
-      </div>
-
       <footer class="foot"><span></span><button class="close" data-close style="padding:0;margin:0">Back to start</button></footer>
     </div>
   </section>
 
-  <!-- ==================== PROJECTS PANEL ==================== -->
-  <section class="panel" id="projects" aria-label="Projects">
+  <!-- ==================== BLOG PANEL ==================== -->
+  <section class="panel" id="blog" aria-label="Blog">
     <div class="panel-top"><a class="name" href="#">Anssi Ahokas</a><button class="close" data-close>Close</button></div>
 
     <div class="doc">
-      <h1><span class="line"><span>Projects</span></span></h1>
+      <h1><span class="line"><span>Blog</span></span></h1>
 
       <div class="sec">
-        <h2>Featured work</h2>
+        <h2>Posts</h2>
         <div class="projects">
           <!-- === PROJECT 1 (with subprojects) === Copy this block to add more === -->
           <div class="rv">
@@ -418,8 +422,8 @@
 
     const sheet = document.getElementById('sheet');
     const menuBtn = document.querySelector('.menu-btn');
-    function closeSheet() { sheet.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
-    menuBtn.addEventListener('click', () => { sheet.classList.add('open'); menuBtn.setAttribute('aria-expanded', 'true'); });
+    function closeSheet() { sheet.classList.remove('open'); document.body.classList.remove('has-sheet'); menuBtn.setAttribute('aria-expanded', 'false'); }
+    menuBtn.addEventListener('click', () => { sheet.classList.add('open'); document.body.classList.add('has-sheet'); menuBtn.setAttribute('aria-expanded', 'true'); });
     document.querySelector('[data-sheet-close]').addEventListener('click', closeSheet);
 
     function show(name) {
@@ -434,7 +438,7 @@
       document.body.classList.remove('has-panel');
       if (location.hash) history.pushState('', document.title, location.pathname);
     }
-    function route() { const h = location.hash.slice(1); if (h === 'about' || h === 'projects') show(h); else { document.querySelectorAll('.panel').forEach(p => p.classList.remove('open')); document.body.classList.remove('has-panel'); } }
+    function route() { const h = location.hash.slice(1); if (h === 'about' || h === 'blog') show(h); else { document.querySelectorAll('.panel').forEach(p => p.classList.remove('open')); document.body.classList.remove('has-panel'); } }
     addEventListener('hashchange', route);
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', hideAll));
     addEventListener('keydown', e => { if (e.key === 'Escape') { hideAll(); closeSheet(); } });
