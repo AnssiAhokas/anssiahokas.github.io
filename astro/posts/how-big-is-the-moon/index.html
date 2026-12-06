@@ -38,7 +38,7 @@
     #sky { display: block; }   /* size, position and rotation are set by assets/sky.js */
     @view-transition { navigation: auto; }
     .page { transition: opacity .45s ease; }
-    html.leaving .page { opacity: 0 !important; }
+    html.leaving .page { opacity: 0 !important; transition: opacity .35s ease .2s; }
 
     /* ===== HEADER ===== */
     .top {
@@ -140,7 +140,7 @@
       <a class="name" href="../../../" data-soft>Anssi Ahokas</a>
       <nav aria-label="Main">
         <a href="../../" data-soft aria-current="page">Astrophotography</a>
-        <a href="../../../#about" data-soft>About</a>
+        <a href="../../../#about" data-soft>About me</a>
         <a href="../../../#blog" data-soft>Blog</a>
       </nav>
     </header>
