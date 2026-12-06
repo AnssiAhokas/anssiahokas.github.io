@@ -108,8 +108,9 @@
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     try { sessionStorage.setItem('sky-continue', '1'); } catch (err) {}
+    dispatchEvent(new Event('sky:leave'));            // e.g. the dot takes off
     document.documentElement.classList.add('leaving');
-    setTimeout(() => { location.href = a.href; }, 450);
+    setTimeout(() => { location.href = a.href; }, 560);
   });
   // Coming back with the browser's back button: show the page again.
   addEventListener('pageshow', () => document.documentElement.classList.remove('leaving'));

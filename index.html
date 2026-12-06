@@ -54,7 +54,7 @@
     /* ===== SKY: star trails around the celestial pole ===== */
     #sky { display: block; }   /* size, position and rotation are set by assets/sky.js */
     /* Leaving for another page: everything but the sky fades out. */
-    html.leaving #landing, html.leaving .sheet, html.leaving .panel { opacity: 0 !important; transition: opacity .45s ease !important; }
+    html.leaving #landing, html.leaving .sheet, html.leaving .panel { opacity: 0 !important; transition: opacity .35s ease .2s !important; }
     @view-transition { navigation: auto; }
     #skywrap { view-transition-name: sky; }
 
@@ -84,7 +84,14 @@
       padding-top: 20px; border-top: 1px solid var(--rule);
       font-size: 13px; color: var(--ink-3); animation: fade 1s ease 1.6s both;
     }
-    .meta .links { display: flex; gap: 20px; }
+    /* the round red dot after the big title (animated by assets/dot.js) */
+    .dot {
+      display: inline-block; width: .15em; height: .15em; margin-left: .05em;
+      border-radius: 50%; background: var(--red); opacity: 0; will-change: transform;
+    }
+    .contact { display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 18px; font-weight: 300; }
+    .contact a { color: var(--ink); }
+    .contact a:hover, .contact a:focus-visible { color: var(--red); }
 
     /* ===== MOBILE MENU ===== */
     /* Same idea as the panels: the sky stays, the landing fades out and
@@ -114,7 +121,7 @@
     /* The sky stays put; the landing fades out and the panel fades in over it. */
     #skywrap { position: fixed; inset: 0; will-change: opacity; transition: opacity .9s ease; }
     body.has-panel #skywrap { opacity: .5; }
-    #landing { transition: opacity .5s ease; }
+    #landing { transition: opacity .4s ease .2s; }   /* waits a moment so the dot can take off first */
     body.has-panel #landing { opacity: 0; pointer-events: none; }
     .panel {
       position: fixed; inset: 0; z-index: 10; overflow-y: auto;
@@ -231,7 +238,7 @@
     <a class="name" href="#">Anssi Ahokas</a>
     <nav aria-label="Main">
       <a href="astro/" data-soft>Astrophotography</a>
-      <a href="#about" data-open="about">About</a>
+      <a href="#about" data-open="about">About me</a>
       <a href="#blog" data-open="blog">Blog</a>
     </nav>
     <button class="menu-btn" aria-expanded="false" aria-controls="sheet">Menu</button>
@@ -241,16 +248,10 @@
   <main class="hero">
     <h1 aria-label="Anssi Ahokas">
       <span class="line"><span style="animation-delay:.3s">Anssi</span></span>
-      <span class="line"><span style="animation-delay:.45s">Ahokas</span></span>
+      <span class="line"><span style="animation-delay:.45s">Ahokas<span class="dot" aria-hidden="true"></span></span></span>
     </h1>
     <div class="meta">
       <span>Analytical Engineer · Product Owner · Astrophotographer</span>
-      <span class="links">
-        <a href="https://github.com/AnssiAhokas" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/anssi-ahokas/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://wa.me/YOUR_NUMBER" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:YOUR_EMAIL@example.com">Email</a>
-      </span>
     </div>
   </main>
 
@@ -261,18 +262,18 @@
     <div class="row"><span style="font-weight:600">Anssi Ahokas</span><button class="close" data-sheet-close>Close</button></div>
     <nav aria-label="Main">
       <a href="astro/" data-soft><span>Astrophotography</span></a>
-      <a href="#about" data-open="about"><span>About</span></a>
+      <a href="#about" data-open="about"><span>About me</span></a>
       <a href="#blog" data-open="blog"><span>Blog</span></a>
     </nav>
   </div>
 
   <!-- ==================== ABOUT PANEL ==================== -->
-  <section class="panel" id="about" aria-label="About">
+  <section class="panel" id="about" aria-label="About me">
     <div class="panel-top"><a class="name" href="#">Anssi Ahokas</a><button class="close" data-close>Close</button></div>
 
     <div class="doc">
       <div style="display:flex;flex-direction:column;gap:28px">
-        <h1><span class="line"><span>About</span></span></h1>
+        <h1><span class="line"><span>About me</span></span></h1>
         <p class="intro rv">Analytical engineer and data product owner with 10+ years in the Nordic insurance industry. I build analytical data marts for analysts across the Nordics and lead a data squad that turns raw Guidewire data into ready-to-use data products on Databricks.</p>
       </div>
 
@@ -300,6 +301,16 @@
               <p class="desc">Claim handler in Finnish workers' compensation insurance. I started as a frontline handler, which meant preparing cases for actual claim handling. Later I moved to the handling team. For 9 months I was on study leave.</p>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>Contact</h2>
+        <div class="contact rv">
+          <a href="https://github.com/AnssiAhokas" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/anssi-ahokas/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://wa.me/YOUR_NUMBER" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:YOUR_EMAIL@example.com">Email</a>
         </div>
       </div>
 
@@ -382,6 +393,7 @@
   </section>
 
   <script src="assets/sky.js"></script>
+  <script src="assets/dot.js"></script>
   <script>
     /* ---------- Panels ---------- */
     document.querySelectorAll('.panel').forEach(panel => {
@@ -391,12 +403,13 @@
     const sheet = document.getElementById('sheet');
     const menuBtn = document.querySelector('.menu-btn');
     function closeSheet() { sheet.classList.remove('open'); document.body.classList.remove('has-sheet'); menuBtn.setAttribute('aria-expanded', 'false'); }
-    menuBtn.addEventListener('click', () => { sheet.classList.add('open'); document.body.classList.add('has-sheet'); menuBtn.setAttribute('aria-expanded', 'true'); });
-    document.querySelector('[data-sheet-close]').addEventListener('click', closeSheet);
+    menuBtn.addEventListener('click', () => { Dot.takeOff(); sheet.classList.add('open'); document.body.classList.add('has-sheet'); menuBtn.setAttribute('aria-expanded', 'true'); });
+    document.querySelector('[data-sheet-close]').addEventListener('click', () => { closeSheet(); Dot.land(250); });
 
     function show(name) {
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('open', p.id === name));
       document.body.classList.add('has-panel');
+      Dot.takeOff();
       closeSheet();
       const p = document.getElementById(name);
       if (p) { p.scrollTop = 0; p.querySelector('.close').focus({ preventScroll: true }); }
@@ -404,9 +417,11 @@
     function hideAll() {
       document.querySelectorAll('.panel.open').forEach(p => p.classList.remove('open'));
       document.body.classList.remove('has-panel');
+      Dot.land(300);
       if (location.hash) history.pushState('', document.title, location.pathname);
     }
-    function route() { const h = location.hash.slice(1); if (h === 'about' || h === 'blog') show(h); else { document.querySelectorAll('.panel').forEach(p => p.classList.remove('open')); document.body.classList.remove('has-panel'); } }
+    let firstLoad = true;
+    function route() { const h = location.hash.slice(1); if (h === 'about' || h === 'blog') show(h); else { document.querySelectorAll('.panel').forEach(p => p.classList.remove('open')); document.body.classList.remove('has-panel'); Dot.land(firstLoad ? 1400 : 300); } firstLoad = false; }
     addEventListener('hashchange', route);
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', hideAll));
     addEventListener('keydown', e => { if (e.key === 'Escape') { hideAll(); closeSheet(); } });
