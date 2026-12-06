@@ -81,7 +81,15 @@
       padding-top: 20px; border-top: 1px solid var(--rule);
       font-size: 13px; color: var(--ink-3); animation: fade 1s ease 1.6s both;
     }
-    .meta .links { display: flex; gap: 20px; }
+    .roles {
+      margin-top: -6px; font-size: 21px; font-weight: 400; font-stretch: 88%;
+      letter-spacing: .005em; color: rgba(242,239,234,.9); animation: fade 1.2s ease 1s both;
+    }
+    .roles span { white-space: nowrap; }
+    .roles i { font-style: normal; color: rgba(242,239,234,.3); margin: 0 .35em; }
+    .meta .links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+    .meta .links a { color: var(--red); }
+    .meta .links a:hover, .meta .links a:focus-visible { color: var(--ink); }
     .meta small { font-size: 13px; }
 
     /* ===== MOBILE MENU ===== */
@@ -162,8 +170,11 @@
 
     .projects { display: flex; flex-direction: column; gap: 32px; }
     .project { display: flex; flex-direction: column; gap: 6px; color: var(--ink); }
-    .project .role .arrow, .subp .arrow { color: rgba(242,239,234,.4); transition: color .25s, transform .25s; display: inline-block; }
-    .project:hover .arrow, .subp:hover .arrow { color: var(--red); transform: translate(3px,-3px); }
+    .project .role, .subp h4 { transition: color .25s; }
+    .project:hover .role, .subp:hover h4, .project:focus-visible .role, .subp:focus-visible h4 { color: var(--red); }
+    .company { font-size: 15px; font-weight: 500; margin-bottom: 28px; }
+    .company span { font-weight: 300; color: var(--ink-3); }
+    .school { font-size: 15px; color: rgba(242,239,234,.85); }
     .tags { font-size: 13px; color: rgba(242,239,234,.5); }
     .subps { display: flex; flex-direction: column; gap: 18px; margin-top: 14px; padding-left: 18px; border-left: 1px solid var(--rule); }
     .subp { display: flex; flex-direction: column; gap: 4px; color: var(--ink); }
@@ -189,6 +200,11 @@
       .menu-btn { display: block; }
       .hero { bottom: 32px; gap: 22px; }
       .meta { flex-direction: column; padding-top: 16px; }
+      /* one line on phones: size follows the screen width */
+      .roles { font-size: calc((100vw - 48px) / 29.5); letter-spacing: 0; white-space: nowrap; margin-top: -4px; }
+      .roles i { margin: 0 .25em; }
+      .meta .links, .meta small { font-size: calc((100vw - 48px) / 29.5); }
+      .meta .links { gap: 6px 18px; }
       .panel-top { padding: 24px var(--pad); background: linear-gradient(rgba(5,5,6,.9) 55%, rgba(5,5,6,0)); }
       .panel { background: rgba(5,5,6,.45); }
       .doc { padding-top: 120px; gap: 40px; }
@@ -230,13 +246,13 @@
       <span class="line"><span style="animation-delay:.3s">Anssi</span></span>
       <span class="line"><span style="animation-delay:.45s">Ahokas</span></span>
     </h1>
+    <p class="roles"><span>Analytical Engineer</span><i>·</i><span>Data Product Owner</span><i>·</i><span>Astrophotographer</span></p>
     <div class="meta">
-      <span>Analytical Engineer · Product Owner · Astrophotographer</span>
       <span class="links">
-        <a href="https://github.com/AnssiAhokas" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/anssi-ahokas/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://wa.me/YOUR_NUMBER" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:YOUR_EMAIL@example.com">Email</a>
+        <a href="https://github.com/AnssiAhokas" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/anssi-ahokas/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://wa.me/YOUR_NUMBER" target="_blank" rel="noopener">WhatsApp ↗</a>
+        <a href="mailto:YOUR_EMAIL@example.com">Email ↗</a>
       </span>
       <small>© 2026 Anssi Ahokas</small>
     </div>
@@ -261,50 +277,31 @@
     <div class="doc">
       <div style="display:flex;flex-direction:column;gap:28px">
         <h1><span class="line"><span>About</span></span></h1>
-        <p class="intro rv">Analytical engineer and data product owner with 9+ years in the Nordic insurance industry. Currently in a dual role — building data pipelines for risk and pricing analytics while owning data products on a Guidewire platform with ~80 people.</p>
+        <p class="intro rv">Analytical engineer and data product owner with 10+ years in the Nordic insurance industry. I build analytical data marts for analysts across the Nordics and lead a data squad that turns raw Guidewire data into ready-to-use data products on Databricks.</p>
       </div>
 
       <div class="sec">
         <h2>Experience</h2>
         <div>
+          <p class="company rv">If Insurance <span>· Turku, Finland</span></p>
           <div class="timeline">
             <!-- Newest first. Mark the current role with class "now". -->
             <div class="item now rv">
-              <span class="year">2025 – Present</span>
+              <span class="year">May 2025 – Present</span>
               <h3 class="role">Analytical Engineer &amp; Data Product Owner</h3>
-              <p class="desc">Dual role in a ~80-person Guidewire development program.</p>
-              <div class="sub">
-                <span class="year">2025 – Present</span>
-                <h4>Analytical Engineer</h4>
-                <p class="desc">Risk &amp; pricing data team — building pipelines for analytics.</p>
-              </div>
-              <div class="sub">
-                <span class="year">2025 – Present</span>
-                <h4>Product Owner</h4>
-                <p class="desc">Owning data products built on a Guidewire platform.</p>
-              </div>
+              <p class="desc">Analytical data engineer in a private insurance product data and tech team. Key responsibilities include developing analytical data/feature marts for analysts across the Nordics. After 6 months in the analytical engineer role I started as a product owner of a data squad/team in a core system transformation project. In the project multiple legacy systems across the Nordics are migrated to the Guidewire cloud platform. My squad is responsible for ingesting and transforming raw Guidewire data into ready-to-use data products on Databricks.</p>
             </div>
 
             <div class="item rv">
-              <span class="year">2018 – 2025</span>
+              <span class="year">Dec 2019 – May 2025</span>
               <h3 class="role">Solution Analyst</h3>
-              <p class="desc">Product &amp; pricing unit — system responsible for calculation and data systems.</p>
-              <div class="sub">
-                <span class="year">2019 – 2025</span>
-                <h4>Solution Analyst</h4>
-                <p class="desc">Business system responsible for calculation and data systems powering personal insurance.</p>
-              </div>
-              <div class="sub">
-                <span class="year">2018 – 2019</span>
-                <h4>Analyst Trainee</h4>
-                <p class="desc">Led a patient insurance project. Built an ML model to track potential customers.</p>
-              </div>
+              <p class="desc">Solution analyst in a commercial personal insurance product and pricing development team. Key responsibilities included pricing and product analysis for Finnish workers' compensation and patient insurance. I was also the owner for the workers' compensation calculation and data system. During that time the system was modernized from SAS to Databricks.</p>
             </div>
 
             <div class="item rv">
-              <span class="year">2016 – 2018</span>
-              <h3 class="role">Claims Handler</h3>
-              <p class="desc">Handling personal insurance claims, learning the business end to end.</p>
+              <span class="year">Apr 2016 – Dec 2019</span>
+              <h3 class="role">Claim Handler</h3>
+              <p class="desc">Claim handler in Finnish workers' compensation insurance. I started as a frontline handler, which meant preparing cases for actual claim handling. Later I moved to the handling team. For 9 months I was on study leave.</p>
             </div>
           </div>
         </div>
@@ -314,14 +311,16 @@
         <h2>Education</h2>
         <div class="edu">
           <div class="rv" style="display:flex;flex-direction:column;gap:6px">
-            <span class="year">2022</span>
-            <h3 class="role">M.Sc. Economics</h3>
-            <p class="desc">Minors in mathematical economics &amp; statistics. Thesis: Neural networks for bankruptcy prediction, interpreted via game theory.</p>
+            <span class="year">Jan 2018 – Dec 2022 · Grade 4.8/5</span>
+            <h3 class="role">Master's degree, Economics, Mathematics &amp; Statistics</h3>
+            <p class="school">University of Vaasa</p>
+            <p class="desc">Major in economics with minors in statistics and mathematical economics. In my studies I focused heavily on machine learning methods and how they can be applied to real-world problems. I was especially keen on artificial neural networks and the mathematics behind them.</p>
           </div>
           <div class="rv" style="display:flex;flex-direction:column;gap:6px">
-            <span class="year">2017</span>
-            <h3 class="role">B.B.A. Finance &amp; Accounting</h3>
-            <p class="desc">Thesis: Balanced Scorecard for a cement truck manufacturer.</p>
+            <span class="year">2012 – 2017 · Grade 3.8/5</span>
+            <h3 class="role">Bachelor's degree, Business Administration and Finance</h3>
+            <p class="school">Satakunta University of Applied Sciences (SAMK)</p>
+            <p class="desc">Major in finance and accounting.</p>
           </div>
         </div>
       </div>
@@ -348,23 +347,23 @@
           <!-- === PROJECT 1 (with subprojects) === Copy this block to add more === -->
           <div class="rv">
             <a href="https://anssiahokas.github.io/project_1" class="project">
-              <h3 class="role">Project One <span class="arrow">↗</span></h3>
+              <h3 class="role">Project One</h3>
               <p class="desc">Brief description of the main project and what it does overall.</p>
               <span class="tags">Python · dbt · SQL</span>
             </a>
             <div class="subps">
               <a href="https://anssiahokas.github.io/project_1/data_pipeline" class="subp">
-                <h4>Data Pipeline Module <span class="arrow">↗</span></h4>
+                <h4>Data Pipeline Module</h4>
                 <p class="desc">ETL pipeline that ingests raw claims data and transforms it for analytics.</p>
                 <span class="tags">Python · dbt</span>
               </a>
               <a href="https://anssiahokas.github.io/project_1/ml_model" class="subp">
-                <h4>ML Prediction Model <span class="arrow">↗</span></h4>
+                <h4>ML Prediction Model</h4>
                 <p class="desc">Bayesian model for predicting claim severity based on historical patterns.</p>
                 <span class="tags">Python · ML</span>
               </a>
               <a href="https://anssiahokas.github.io/project_1/dashboard" class="subp">
-                <h4>Analytics Dashboard <span class="arrow">↗</span></h4>
+                <h4>Analytics Dashboard</h4>
                 <p class="desc">Interactive dashboard for risk &amp; pricing team to explore model outputs.</p>
                 <span class="tags">SQL · JavaScript</span>
               </a>
@@ -373,14 +372,14 @@
 
           <!-- === PROJECT 2 === -->
           <a href="https://anssiahokas.github.io/project_2" class="project rv">
-            <h3 class="role">Project Two <span class="arrow">↗</span></h3>
+            <h3 class="role">Project Two</h3>
             <p class="desc">Brief description of what this project does.</p>
             <span class="tags">Python · ML</span>
           </a>
 
           <!-- === PROJECT 3 === -->
           <a href="https://anssiahokas.github.io/project_3" class="project rv">
-            <h3 class="role">Project Three <span class="arrow">↗</span></h3>
+            <h3 class="role">Project Three</h3>
             <p class="desc">Brief description of what this project does.</p>
             <span class="tags">JavaScript · HTML · CSS</span>
           </a>
