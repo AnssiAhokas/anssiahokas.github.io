@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
   <style>
-    /* Same theme as the front page: near-black sky, warm white, one H-alpha red. */
     :root {
       --bg: #050506;
       --ink: #f2efea;
@@ -21,12 +20,8 @@
       --pad: 56px;
       --ease: cubic-bezier(.2,.7,.1,1);
     }
-
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: var(--bg); color: var(--ink);
-      font-family: var(--font); font-weight: 400; -webkit-font-smoothing: antialiased;
-    }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
     a { color: var(--ink-3); text-decoration: none; transition: color .25s; }
     a:hover, a:focus-visible { color: var(--ink); }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -37,109 +32,75 @@
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ===== SKY (dimmed, stays fixed while the page scrolls) ===== */
-    #skywrap { position: fixed; inset: 0; opacity: .5; transition: opacity .9s ease; pointer-events: none; }
+    /* ===== SKY (shared, see assets/sky.js) ===== */
+    #skywrap { position: fixed; inset: 0; pointer-events: none; view-transition-name: sky; }
     #sky { width: 100%; height: 100%; animation: fade 2.4s ease .1s both; }
+    .sky-continue #sky { animation: none; }
     #trails { transform-box: view-box; animation: spin 480s linear infinite; }
+    @view-transition { navigation: auto; }
+
+    .page { transition: opacity .45s ease; }
+    html.leaving .page, html.leaving .sheet { opacity: 0 !important; }
 
     /* ===== HEADER ===== */
     .top {
       position: fixed; top: 0; left: 0; right: 0; z-index: 5;
       padding: 36px var(--pad); display: flex; justify-content: space-between; align-items: baseline;
-      font-size: 14px; background: linear-gradient(rgba(5,5,6,.85) 40%, rgba(5,5,6,0));
-      animation: fade 1s ease .4s both;
+      font-size: 14px; animation: fade 1s ease .3s both;
+    }
+    .top::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; opacity: var(--hdr, 0);
+      background: linear-gradient(rgba(5,5,6,.9) 45%, rgba(5,5,6,0));
     }
     .top .name { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
     .top nav { display: flex; gap: 32px; }
     .top nav a[aria-current] { color: var(--ink); }
     .menu-btn { display: none; color: var(--ink-3); padding: 12px 0 12px 12px; margin: -12px 0; }
 
-    /* ===== PAGE ===== */
-    main {
-      position: relative; max-width: 1328px; margin: 0 auto;
-      padding: 200px var(--pad) 96px;
+    /* ===== LANDING: the title is the hero, like the name on the front page ===== */
+    .landing {
+      position: relative; min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 var(--pad) 48px; gap: 28px;
     }
-    h1 {
-      font-size: clamp(44px, 11.5vw, 168px); line-height: .86; font-weight: 600;
+    .landing h1 {
+      font-size: clamp(44px, 12.4vw, 176px); line-height: .86; font-weight: 600;
       font-stretch: 72%; letter-spacing: -.035em;
     }
     .line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.1em; }
-    .line > span { display: block; animation: up 1.1s var(--ease) .2s both; }
-    .intro {
-      margin-top: 28px; max-width: 560px; font-size: 19px; line-height: 1.5; font-weight: 300;
-      color: rgba(242,239,234,.85); animation: fade 1.2s ease .7s both;
+    .line > span { display: block; animation: up 1.1s var(--ease) .25s both; }
+    .meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;
+      padding-top: 20px; border-top: 1px solid var(--rule);
+      font-size: 13px; color: var(--ink-3); animation: fade 1s ease 1s both;
     }
 
-    /* filters */
-    .filters {
-      margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--rule);
-      display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; animation: fade 1s ease 1s both;
+    /* ===== LIST (same style as About / Blog) ===== */
+    .doc { max-width: 1168px; margin: 0 auto; padding: 120px var(--pad) 96px; display: flex; flex-direction: column; gap: 56px; }
+    .sec { display: flex; gap: 40px; padding-top: 32px; border-top: 1px solid var(--rule); }
+    .sec > h2 {
+      width: 220px; flex-shrink: 0; font-size: 12px; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase; color: rgba(242,239,234,.5);
     }
-    .filters button { color: var(--ink-3); padding: 6px 0; transition: color .25s; }
-    .filters button:hover { color: var(--ink); }
-    .filters button[aria-pressed="true"] { color: var(--ink); }
-    .filters button[aria-pressed="true"]::after {
-      content: ''; display: block; height: 1px; margin-top: 4px; background: var(--red);
-    }
-    .filters sup { font-size: 10px; margin-left: 3px; color: rgba(242,239,234,.4); }
+    .list { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 40px; }
+    .entry { display: flex; flex-direction: column; gap: 8px; color: var(--ink); }
+    .when { font-size: 13px; color: rgba(242,239,234,.55); font-variant-numeric: tabular-nums; }
+    .entry h3 { font-size: 30px; font-weight: 500; font-stretch: 80%; letter-spacing: -.01em; line-height: 1.15; transition: color .25s; }
+    .entry:hover h3, .entry:focus-visible h3 { color: var(--red); }
+    .entry p { font-size: 15px; line-height: 1.55; font-weight: 300; color: var(--ink-2); max-width: 560px; }
+    .foot { display: flex; justify-content: flex-end; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 13px; }
 
-    /* grid */
-    .grid {
-      margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 64px 40px; align-items: start;
-    }
-    .entry { display: flex; flex-direction: column; gap: 14px; color: var(--ink); }
-    .entry.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: end; }
-    .entry.hidden { display: none; }
-
-    .frame {
-      position: relative; overflow: hidden; background: #0b0b0e;
-      border: 1px solid rgba(242,239,234,.08);
-    }
-    .frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), opacity .6s; }
-    .entry:hover .frame img { transform: scale(1.03); }
-    /* placeholder until a real photo is added */
-    .frame.empty {
-      display: flex; align-items: flex-end; padding: 14px;
-      background:
-        radial-gradient(1px 1px at 20% 30%, rgba(242,239,234,.5), transparent),
-        radial-gradient(1px 1px at 70% 60%, rgba(242,239,234,.35), transparent),
-        radial-gradient(1px 1px at 45% 80%, rgba(242,239,234,.3), transparent),
-        radial-gradient(1px 1px at 85% 20%, rgba(242,239,234,.4), transparent),
-        radial-gradient(120% 90% at 70% 10%, #12121a, #08080b);
-    }
-    .frame.empty span { font-size: 12px; color: rgba(242,239,234,.35); }
-
-    .kind { font-size: 13px; color: rgba(242,239,234,.55); font-variant-numeric: tabular-nums; }
-    .kind b { font-weight: 500; color: var(--ink-3); }
-    .entry h2 {
-      font-size: 26px; font-weight: 500; font-stretch: 80%; letter-spacing: -.01em; line-height: 1.15;
-      transition: color .25s;
-    }
-    .entry.feature h2 { font-size: clamp(30px, 3.4vw, 48px); font-stretch: 72%; font-weight: 600; letter-spacing: -.02em; }
-    .entry:hover h2, .entry:focus-visible h2 { color: var(--red); }
-    .entry p { font-size: 15px; line-height: 1.55; font-weight: 300; color: var(--ink-2); max-width: 520px; }
-    .entry.text { padding-top: 18px; border-top: 1px solid var(--rule); }
-
-    /* reveal on scroll */
-    .rv { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s var(--ease); }
+    .rv { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s var(--ease); }
     .rv.in { opacity: 1; transform: none; }
 
-    .foot {
-      margin-top: 96px; padding-top: 20px; border-top: 1px solid var(--rule);
-      display: flex; justify-content: flex-end; font-size: 13px;
-    }
-
-    /* ===== PHONE MENU (same as the front page) ===== */
+    /* ===== PHONE MENU ===== */
     .sheet {
       position: fixed; inset: 0; z-index: 20; background: rgba(5,5,6,.35);
       display: flex; flex-direction: column; padding: 24px var(--pad) 32px;
       opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s;
     }
     .sheet.open { opacity: 1; visibility: visible; transition: opacity .5s ease, visibility 0s; }
-    body.has-sheet #skywrap { opacity: .4; }
-    body.has-sheet main, body.has-sheet .top { opacity: 0; pointer-events: none; }
-    main, .top { transition: opacity .5s ease; }
+    body.has-sheet .page { opacity: 0; pointer-events: none; }
     .sheet .row { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
     .sheet nav { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
     .sheet nav a {
@@ -153,20 +114,17 @@
     .sheet.open nav a:nth-child(2) > span { animation-delay: .18s; }
     .sheet.open nav a:nth-child(3) > span { animation-delay: .26s; }
 
-    @media (max-width: 1000px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .entry.feature { grid-template-columns: 1fr; gap: 18px; }
-    }
     @media (max-width: 760px) {
       :root { --pad: 24px; }
       .top { padding: 24px var(--pad); }
       .top nav { display: none; }
       .menu-btn { display: block; }
-      main { padding-top: 150px; }
-      .intro { font-size: 17px; }
-      .filters { margin-top: 44px; gap: 4px 22px; }
-      .grid { grid-template-columns: 1fr; gap: 48px; }
-      .entry h2 { font-size: 22px; }
+      .landing { padding-bottom: 32px; gap: 22px; }
+      .meta { flex-direction: column; padding-top: 16px; }
+      .doc { padding-top: 80px; gap: 40px; }
+      .sec { flex-direction: column; gap: 22px; padding-top: 28px; }
+      .sec > h2 { width: auto; }
+      .entry h3 { font-size: 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
@@ -178,161 +136,93 @@
 
   <div id="skywrap" aria-hidden="true"><svg id="sky"><g id="trails"></g><circle id="pole" r="2.2" fill="#e8452c"/></svg></div>
 
-  <header class="top">
-    <a class="name" href="../">Anssi Ahokas</a>
-    <nav aria-label="Main">
-      <a href="./" aria-current="page">Astrophotography</a>
-      <a href="../#about">About</a>
-      <a href="../#blog">Blog</a>
-    </nav>
-    <button class="menu-btn" aria-expanded="false" aria-controls="sheet">Menu</button>
-  </header>
+  <div class="page">
+    <header class="top">
+      <a class="name" href="../" data-soft>Anssi Ahokas</a>
+      <nav aria-label="Main">
+        <a href="./" aria-current="page">Astrophotography</a>
+        <a href="../#about" data-soft>About</a>
+        <a href="../#blog" data-soft>Blog</a>
+      </nav>
+      <button class="menu-btn" aria-expanded="false" aria-controls="sheet">Menu</button>
+    </header>
 
-  <main>
-    <h1><span class="line"><span>Astrophotography</span></span></h1>
-    <!-- EDIT: a sentence or two about your astrophotography -->
-    <p class="intro">Images, stories and notes from the night sky.</p>
+    <section class="landing">
+      <h1><span class="line"><span>Astrophotography</span></span></h1>
+      <div class="meta">
+        <!-- EDIT: one line about your astrophotography -->
+        <span>Images, stories and notes from the night sky</span>
+        <a href="#list">Scroll down</a>
+      </div>
+    </section>
 
-    <div class="filters" role="group" aria-label="Show">
-      <button aria-pressed="true" data-filter="all">All</button>
-      <button aria-pressed="false" data-filter="image">Images</button>
-      <button aria-pressed="false" data-filter="story">Stories</button>
-      <button aria-pressed="false" data-filter="post">Posts</button>
-    </div>
+    <div class="doc" id="list">
+      <div class="sec">
+        <h2>Latest</h2>
+        <div class="list">
+          <!--
+            HOW TO ADD AN ENTRY
+            Copy one <a class="entry"> block, newest first.
+            The first line is the date and the kind: Post, Image or Story.
+            Each entry links to its own page under astro/posts/ (copy the example post folder).
+          -->
+          <a class="entry rv" href="posts/how-big-is-the-moon/" data-soft>
+            <span class="when">6 Dec 2026 · Post</span>
+            <h3>How big is the Moon, really?</h3>
+            <p>Angles on the sky, the small-angle approximation, and where the number 206,265 comes from.</p>
+          </a>
 
-    <div class="grid">
-      <!--
-        HOW TO ADD AN ENTRY
-        - Copy one <a class="entry"> block. data-type is "image", "story" or "post".
-        - For a photo, put the file in astro/images/ and replace the placeholder
-          <div class="frame empty">…</div> with:
-            <div class="frame" style="aspect-ratio: 3 / 2"><img src="images/your-photo.jpg" alt="Describe the photo" loading="lazy"></div>
-        - A post without a photo: use class="entry text" and leave out the frame.
-        - The first entry with class "feature" is shown large across the whole row.
-      -->
+          <a class="entry rv" href="#">
+            <span class="when">Date · Image</span>
+            <h3>Image title</h3>
+            <p>Target, equipment and total integration time.</p>
+          </a>
 
-      <a class="entry feature rv" data-type="story" href="#">
-        <div class="frame empty" style="aspect-ratio: 16 / 9"><span>Add image — astro/images/</span></div>
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <span class="kind"><b>Story</b> · Date</span>
-          <h2>Story title</h2>
-          <p>A short introduction to the story: where and when it was shot, and what made the night special.</p>
+          <a class="entry rv" href="#">
+            <span class="when">Date · Story</span>
+            <h3>Story title</h3>
+            <p>A short introduction to the story.</p>
+          </a>
         </div>
-      </a>
+      </div>
 
-      <a class="entry rv" data-type="image" href="#">
-        <div class="frame empty" style="aspect-ratio: 4 / 5"><span>Add image</span></div>
-        <span class="kind"><b>Image</b> · Date</span>
-        <h2>Image title</h2>
-        <p>Target, equipment and total integration time.</p>
-      </a>
-
-      <a class="entry rv" data-type="post" href="#">
-        <div class="frame empty" style="aspect-ratio: 3 / 2"><span>Add image</span></div>
-        <span class="kind"><b>Post</b> · Date</span>
-        <h2>Post title</h2>
-        <p>A short summary of the post.</p>
-      </a>
-
-      <a class="entry rv" data-type="image" href="#">
-        <div class="frame empty" style="aspect-ratio: 1 / 1"><span>Add image</span></div>
-        <span class="kind"><b>Image</b> · Date</span>
-        <h2>Image title</h2>
-        <p>Target, equipment and total integration time.</p>
-      </a>
-
-      <a class="entry rv" data-type="story" href="#">
-        <div class="frame empty" style="aspect-ratio: 3 / 2"><span>Add image</span></div>
-        <span class="kind"><b>Story</b> · Date</span>
-        <h2>Story title</h2>
-        <p>A short introduction to the story.</p>
-      </a>
-
-      <a class="entry text rv" data-type="post" href="#">
-        <span class="kind"><b>Post</b> · Date</span>
-        <h2>Post title</h2>
-        <p>A text-only post, for notes and write-ups without a photo.</p>
-      </a>
-
-      <a class="entry rv" data-type="image" href="#">
-        <div class="frame empty" style="aspect-ratio: 4 / 5"><span>Add image</span></div>
-        <span class="kind"><b>Image</b> · Date</span>
-        <h2>Image title</h2>
-        <p>Target, equipment and total integration time.</p>
-      </a>
+      <footer class="foot"><a href="../" data-soft>Back to start</a></footer>
     </div>
-
-    <footer class="foot"><a href="../">Back to start</a></footer>
-  </main>
+  </div>
 
   <div class="sheet" id="sheet">
-    <div class="row"><a href="../" style="color:var(--ink);font-weight:600">Anssi Ahokas</a><button class="menu-close" style="color:var(--ink-3)">Close</button></div>
+    <div class="row"><a href="../" data-soft style="color:var(--ink);font-weight:600">Anssi Ahokas</a><button class="menu-close" style="color:var(--ink-3)">Close</button></div>
     <nav aria-label="Main">
       <a href="./"><span>Astrophotography</span></a>
-      <a href="../#about"><span>About</span></a>
-      <a href="../#blog"><span>Blog</span></a>
+      <a href="../#about" data-soft><span>About</span></a>
+      <a href="../#blog" data-soft><span>Blog</span></a>
     </nav>
   </div>
 
+  <script src="../assets/sky.js"></script>
   <script>
-    /* ---------- Star trails (same as the front page) ---------- */
-    const NS = 'http://www.w3.org/2000/svg';
-    const COLORS = [['#f2efea', .82], ['#b9c8f0', .07], ['#f0d3a8', .06], ['#e8452c', .05]];
-    function pick() { let r = Math.random(), a = 0; for (const [c, p] of COLORS) { a += p; if (r < a) return c; } return COLORS[0][0]; }
-    function buildSky() {
-      const W = innerWidth, H = innerHeight, phone = W <= 760;
-      const sky = document.getElementById('sky'), g = document.getElementById('trails');
-      sky.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      const cx = W * (phone ? 0.77 : 0.79), cy = H * (phone ? 0.2 : 0.31), rmax = Math.hypot(W, H);
-      g.textContent = '';
-      for (let i = 0, n = phone ? 120 : 160; i < n; i++) {
-        const r = 20 + Math.random() * (rmax - 20);
-        const a0 = Math.random() * Math.PI * 2, a1 = a0 + (6 + Math.random() * 32) * Math.PI / 180;
-        const p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', `M${cx + r * Math.cos(a0)} ${cy + r * Math.sin(a0)} A${r} ${r} 0 0 1 ${cx + r * Math.cos(a1)} ${cy + r * Math.sin(a1)}`);
-        p.setAttribute('stroke', pick());
-        p.setAttribute('stroke-opacity', (0.12 + Math.random() * 0.63).toFixed(2));
-        p.setAttribute('stroke-width', ((0.5 + Math.random() * 0.8) * (phone ? 0.9 : 1)).toFixed(2));
-        p.setAttribute('stroke-linecap', 'round');
-        p.setAttribute('fill', 'none');
-        g.appendChild(p);
-      }
-      g.style.transformOrigin = `${cx}px ${cy}px`;
-      const pole = document.getElementById('pole');
-      pole.setAttribute('cx', cx); pole.setAttribute('cy', cy);
+    /* Sky dims as you scroll from the title into the list; header gets a backdrop. */
+    const sw = document.getElementById('skywrap'), top_ = document.querySelector('.top'), land = document.querySelector('.landing');
+    function onScroll() {
+      const k = Math.min(1, scrollY / innerHeight);
+      sw.style.opacity = (1 - 0.5 * k).toFixed(3);
+      land.style.opacity = Math.max(0, 1 - 1.6 * k).toFixed(3);   /* the title fades away as the list comes up */
+      top_.style.setProperty('--hdr', k.toFixed(3));
     }
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(buildSky, 200); });
-    buildSky();
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-    /* ---------- Reveal entries as they scroll into view ---------- */
+    /* Reveal list entries as they come into view. */
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (Math.min(i, 3) * 0.08) + 's'; io.observe(el); });
+    document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (Math.min(i, 3) * 0.1) + 's'; io.observe(el); });
 
-    /* ---------- Filters ---------- */
-    const buttons = document.querySelectorAll('.filters button');
-    const entries = document.querySelectorAll('.entry');
-    buttons.forEach(b => {
-      const f = b.dataset.filter;
-      const count = f === 'all' ? entries.length : [...entries].filter(e => e.dataset.type === f).length;
-      b.insertAdjacentHTML('beforeend', `<sup>${count}</sup>`);
-      b.addEventListener('click', () => {
-        buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-        entries.forEach(e => {
-          const show = f === 'all' || e.dataset.type === f;
-          e.classList.toggle('hidden', !show);
-          if (show) { e.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => e.classList.add('in'))); }
-        });
-      });
-    });
-
-    /* ---------- Phone menu ---------- */
+    /* Phone menu */
     const sheet = document.getElementById('sheet'), menuBtn = document.querySelector('.menu-btn');
-    function openSheet() { sheet.classList.add('open'); document.body.classList.add('has-sheet'); menuBtn.setAttribute('aria-expanded', 'true'); }
+    menuBtn.addEventListener('click', () => { sheet.classList.add('open'); document.body.classList.add('has-sheet'); menuBtn.setAttribute('aria-expanded', 'true'); });
     function closeSheet() { sheet.classList.remove('open'); document.body.classList.remove('has-sheet'); menuBtn.setAttribute('aria-expanded', 'false'); }
-    menuBtn.addEventListener('click', openSheet);
     document.querySelector('.menu-close').addEventListener('click', closeSheet);
+    sheet.querySelector('a[href="./"]').addEventListener('click', e => { e.preventDefault(); closeSheet(); scrollTo({ top: 0, behavior: 'smooth' }); });
     addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
   </script>
 </body>
